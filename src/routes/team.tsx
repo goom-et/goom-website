@@ -1,21 +1,27 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { Briefcase, Globe, Shuffle } from "lucide-react";
+import {
+  Briefcase,
+  ClipboardCheck,
+  Code2,
+  Compass,
+  Globe,
+  Shuffle,
+  TrendingUp,
+  type LucideIcon,
+} from "lucide-react";
 import { PageHero } from "../components/site/SectionHeader";
 import { CONTAINER } from "../components/site/layout";
 import { Eyebrow } from "../components/site/Eyebrow";
 import { Btn } from "../components/site/Btn";
 import { IsoIcon } from "../components/site/IsoIcon";
+import { Mosaic } from "../components/site/Mosaic";
 import { Reveal } from "../components/site/Reveal";
 import { SocialRow, type Social } from "../components/site/Socials";
 import { ClosingCTA } from "../components/site/ClosingCTA";
 import { supabase } from "../lib/supabase";
 import { Skeleton } from "../components/ui/skeleton";
 import { cn } from "@/lib/utils";
-import betheImg from "../assets/team-bethe.jpg";
-import bisratBImg from "../assets/team-bisrat-b.jpg";
-import bisratGImg from "../assets/team-bisrat-g.jpg";
-import abrehamImg from "../assets/team-abreham.jpg";
 
 export const Route = createFileRoute("/team")({
   head: () => ({
@@ -29,7 +35,8 @@ export const Route = createFileRoute("/team")({
   component: Team,
 });
 
-type Discipline = "All" | "Product" | "Systems" | "Engineering" | "Innovation";
+/** Each founder's area, as set out in the Founders' Agreement (section 3). */
+type Discipline = "All" | "Leadership" | "Engineering" | "Growth" | "Product";
 
 type Member = {
   id?: string;
@@ -38,7 +45,6 @@ type Member = {
   focus: string;
   discipline: Exclude<Discipline, "All">;
   bio: string;
-  img: string;
   shipping: string;
   location: string;
   tenure: string;
@@ -46,76 +52,59 @@ type Member = {
   social: Social;
 };
 
-function resolveTeamAvatar(imgUrl?: string, name?: string): string {
-  if (imgUrl && (imgUrl.startsWith("http://") || imgUrl.startsWith("https://") || imgUrl.startsWith("data:"))) {
-    return imgUrl;
-  }
-  const n = name?.toLowerCase() || "";
-  if (n.includes("bethe")) return betheImg;
-  if (n.includes("abreham")) return abrehamImg;
-  if (n.includes("beriso")) return bisratBImg;
-  if (n.includes("gulelat")) return bisratGImg;
-  if (imgUrl && !imgUrl.startsWith("/team-")) return imgUrl;
-  return "";
-}
-
 // Default fallback list
 const defaultTeam: Member[] = [
   {
     name: "Bethe Bayou",
-    role: "Co-Founder & Product Lead",
-    focus: "Product strategy · Backend",
-    discipline: "Product",
-    bio: "Leads the company's overall direction and product strategy, specializing in backend engineering, system architecture, APIs, databases, scalable infrastructure, and AI-powered product development.",
-    img: betheImg,
-    shipping: "Company product strategy",
+    role: "Co-Founder & Chief Executive Officer",
+    focus: "Priorities · Execution",
+    discipline: "Leadership",
+    bio: "Leads Goom's priorities and execution — coordinating work across the team, running founder meetings and decisions, following through on commitments, and representing Goom with clients and partners.",
+    shipping: "Company priorities",
     location: "Addis Ababa",
     tenure: "Co-Founder",
-    signal: "Architecture · APIs · AI products",
+    signal: "Strategy · Operations · Partnerships",
     social: { twitter: "bethebayou", github: "bethe", linkedin: "bethebayou" },
   },
   {
     name: "Abreham Nigus",
-    role: "Co-Founder & Systems Lead",
-    focus: "Distributed systems",
-    discipline: "Systems",
-    bio: "Leads backend and distributed systems engineering, specializing in microservices, data infrastructure, Kafka, Elasticsearch, Spark, and scalable system architecture.",
-    img: abrehamImg,
-    shipping: "Data infrastructure platform",
+    role: "Co-Founder & Chief Technology Officer",
+    focus: "Architecture · Delivery",
+    discipline: "Engineering",
+    bio: "Leads technical architecture and engineering standards — the technology stack, code review, security, reliability and testing — and owns technical delivery on every project Goom ships.",
+    shipping: "Technical delivery",
     location: "Addis Ababa",
     tenure: "Co-Founder",
-    signal: "Kafka · Elasticsearch · Spark",
+    signal: "Tech stack · Code review · Reliability",
     social: { twitter: "abrehamnigus", github: "abreham", linkedin: "abrehamnigus" },
   },
   {
-    name: "Bisrat Beriso",
-    role: "Co-Founder & Engineering Lead",
-    focus: "Full-stack · System design",
-    discipline: "Engineering",
-    bio: "Leads software engineering and technical architecture, focusing on full-stack development, system design, technical problem-solving, and building robust, maintainable solutions.",
-    img: bisratBImg,
-    shipping: "Core engineering architecture",
+    name: "Bisrat Gulelat",
+    role: "Co-Founder & Chief Growth Officer",
+    focus: "Sales · Partnerships",
+    discipline: "Growth",
+    bio: "Leads growth — customer research, sales strategy, outreach, pricing and partnerships — setting measurable goals for each planning period and reporting results against them.",
+    shipping: "Sales & growth",
     location: "Addis Ababa",
     tenure: "Co-Founder",
-    signal: "Full-stack · System design",
-    social: { github: "bisratb", linkedin: "bisratberiso" },
+    signal: "Customer research · Pricing · Outreach",
+    social: { twitter: "bisratg", github: "bisratg", linkedin: "bisratgulelat" },
   },
   {
-    name: "Bisrat Gulelat",
-    role: "Co-Founder & Innovation Lead",
-    focus: "AI · Mobile · Emerging tech",
-    discipline: "Innovation",
-    bio: "Leads innovation initiatives, focusing on artificial intelligence, mobile development, emerging technologies, product ideation, and exploring new opportunities for the company.",
-    img: bisratGImg,
-    shipping: "AI & mobile initiatives",
+    name: "Bisrat Beriso",
+    role: "Co-Founder & Chief Product Officer",
+    focus: "Product · Quality",
+    discipline: "Product",
+    bio: "Leads product decisions within the agreed strategy — the roadmap, requirements, user flows and design — and owns quality, from acceptance criteria and testing to the sign-off before every release.",
+    shipping: "Product & quality",
     location: "Addis Ababa",
     tenure: "Co-Founder",
-    signal: "AI · Mobile · R&D",
-    social: { twitter: "bisratg", github: "bisratg", linkedin: "bisratgulelat" },
+    signal: "Roadmap · Requirements · Release sign-off",
+    social: { github: "bisratb", linkedin: "bisratberiso" },
   },
 ];
 
-const disciplines: Discipline[] = ["All", "Product", "Systems", "Engineering", "Innovation"];
+const disciplines: Discipline[] = ["All", "Leadership", "Engineering", "Growth", "Product"];
 
 function Team() {
   const [filter, setFilter] = useState<Discipline>("All");
@@ -141,10 +130,9 @@ function Team() {
             id: db.id,
             name: db.name,
             role: db.role,
-            discipline: (db.discipline as any) || "Product",
+            discipline: (disciplines as string[]).includes(db.discipline) ? db.discipline : "Product",
             focus: db.focus || db.role,
             bio: db.bio || "",
-            img: resolveTeamAvatar(db.imgUrl, db.name),
             shipping: db.shipping || "Studio operations",
             location: db.location || "Addis Ababa",
             tenure: db.tenure || "Senior Engineer",
@@ -192,18 +180,22 @@ function Team() {
               </div>
               <div className="grid border-l border-t border-border sm:grid-cols-2 lg:grid-cols-4">
                 {Array.from({ length: 4 }).map((_, i) => (
-                  <div key={i} className="border-b border-r border-border p-3 sm:p-4">
-                    <Skeleton className="aspect-[4/5] w-full rounded-[4px]" />
-                    <div className="space-y-2 px-1 pt-4">
-                      <Skeleton className="h-2.5 w-24 rounded-[2px]" />
+                  <div key={i} className="border-b border-r border-border p-5 sm:p-6">
+                    <Skeleton className="h-11 w-11 rounded-[6px]" />
+                    <div className="mt-5 space-y-2">
                       <Skeleton className="h-5 w-2/3 rounded-[3px]" />
-                      <Skeleton className="h-3 w-1/2 rounded-[2px]" />
+                      <Skeleton className="h-3 w-3/4 rounded-[2px]" />
                     </div>
-                    <div className="mt-5 flex items-center justify-between border-t border-border px-1 pt-3">
-                      <Skeleton className="h-3 w-1/3 rounded-[2px]" />
+                    <div className="mt-4 space-y-1.5">
+                      <Skeleton className="h-2.5 w-full rounded-[2px]" />
+                      <Skeleton className="h-2.5 w-full rounded-[2px]" />
+                      <Skeleton className="h-2.5 w-2/3 rounded-[2px]" />
+                    </div>
+                    <div className="mt-5 flex items-center justify-between border-t border-border pt-3">
+                      <Skeleton className="h-6 w-20 rounded-[3px]" />
                       <div className="flex gap-1.5">
-                        <Skeleton className="h-8 w-8 rounded-full" />
-                        <Skeleton className="h-8 w-8 rounded-full" />
+                        <Skeleton className="h-8 w-8 rounded-[4px]" />
+                        <Skeleton className="h-8 w-8 rounded-[4px]" />
                       </div>
                     </div>
                   </div>
@@ -259,89 +251,46 @@ function Team() {
   );
 }
 
+/** The founders' areas from the agreement, each with its own icon. */
+const AREA_ICONS: Record<Exclude<Discipline, "All">, LucideIcon> = {
+  Leadership: Compass,
+  Engineering: Code2,
+  Growth: TrendingUp,
+  Product: ClipboardCheck,
+};
+
 function TeamCard({ member, index }: { member: Member; index: number }) {
   const idx = String(index + 1).padStart(2, "0");
+  const AreaIcon = AREA_ICONS[member.discipline];
   return (
-    <article className="group relative flex h-full flex-col p-3 sm:p-4">
-      {/* Photo plate */}
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[4px] bg-surface">
-        <img
-          src={member.img}
-          alt={`${member.name} — ${member.role} at Goom`}
-          loading="lazy"
-          width={768}
-          height={960}
-          className="absolute inset-0 h-full w-full object-cover transition-all duration-[1600ms] ease-out group-hover:scale-[1.05] [filter:grayscale(0.55)_contrast(1.02)] group-hover:[filter:grayscale(0)_contrast(1.05)]"
-        />
-
-        {/* Top meta strip */}
-        <div className="absolute inset-x-0 top-0 flex items-start justify-between bg-gradient-to-b from-black/45 to-transparent p-3 pb-8">
-          <span className="label-caps text-[9.5px] text-white/90">File №{idx}</span>
-          <span className="rounded-[3px] bg-white/90 px-2 py-1 label-caps text-[9.5px] text-[#0b0d12] backdrop-blur">
-            {member.discipline}
-          </span>
-        </div>
-
-        {/* Bio reveal overlay — hover on desktop, hidden on mobile (bio rendered below instead) */}
-        <div className="absolute inset-0 hidden translate-y-3 flex-col bg-[#0a0a0b]/92 p-5 text-white opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 sm:flex">
-          <div className="flex items-center justify-between label-caps text-[9.5px] text-white/55">
-            <span>Dossier · №{idx}</span>
-            <span>{member.tenure}</span>
-          </div>
-          <h4 className="mt-3 text-display text-2xl leading-tight">{member.name}</h4>
-          <div className="mt-0.5 text-xs text-white/65">
-            {member.role} — {member.focus}
-          </div>
-          <p className="mt-4 text-[13px] leading-relaxed text-white/85">{member.bio}</p>
-          <div className="mt-auto grid grid-cols-2 gap-3 border-t border-white/15 pt-4">
-            <Meta k="Based in" v={member.location} />
-            <Meta k="Focus" v={member.focus} />
-          </div>
-          <div className="mt-3 label-caps text-[9.5px] text-white/45">{member.signal}</div>
-        </div>
+    <article className="group flex h-full flex-col p-5 transition-colors duration-300 hover:bg-surface sm:p-6">
+      <div className="flex items-start justify-between gap-3">
+        {/* The founder's area: its icon on a small mosaic tile */}
+        <span className="relative grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-[6px]">
+          <Mosaic cols={4} rows={4} seed={index * 37 + 11} glow={[1.4, -0.4]} />
+          <AreaIcon className="relative h-5 w-5 text-white" strokeWidth={2} aria-hidden="true" />
+        </span>
+        <span className="label-caps text-[9.5px] text-muted-foreground">№{idx}</span>
       </div>
 
-      {/* Name plate */}
-      <div className="flex flex-1 flex-col px-1 pt-4">
-        <div className="flex items-center gap-2 label-caps text-[9.5px] text-muted-foreground">
-          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--blue)]" />
-          <span className="truncate">Now shipping · {member.shipping}</span>
-        </div>
-        <h3 className="mt-2 text-display text-2xl leading-tight">{member.name}</h3>
-        <p className="mt-0.5 text-sm text-muted-foreground">{member.role}</p>
+      <h3 className="mt-5 text-display text-xl leading-tight">{member.name}</h3>
+      <p className="mt-1 text-[13px] leading-snug text-muted-foreground">{member.role}</p>
 
-        {/* Mobile-only bio — no hover on touch */}
-        <div className="sm:hidden">
-          <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">{member.bio}</p>
-          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 label-caps text-[10px] text-muted-foreground">
-            <span>{member.location}</span>
-            <span className="opacity-40">·</span>
-            <span>{member.tenure}</span>
-          </div>
-        </div>
+      <div className="mt-3 flex items-center gap-2 label-caps text-[9.5px] text-foreground/70">
+        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--blue)]" />
+        <span className="truncate">Leads · {member.shipping}</span>
+      </div>
+      <p className="mt-3 text-[13px] leading-relaxed text-foreground/70">{member.bio}</p>
 
-        <div className="mt-auto pt-4">
-          <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
-            <div className="min-w-0">
-              <div className="label-caps text-[9.5px] text-muted-foreground">Focus</div>
-              <div className="mt-0.5 truncate text-xs font-medium">{member.focus}</div>
-            </div>
-            <div className="shrink-0">
-              <SocialRow links={member.social} />
-            </div>
-          </div>
+      <div className="mt-auto pt-5">
+        <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
+          <span className="rounded-[3px] bg-surface px-2 py-1 label-caps text-[9.5px] text-foreground/80">
+            {member.discipline}
+          </span>
+          <SocialRow links={member.social} />
         </div>
       </div>
     </article>
-  );
-}
-
-function Meta({ k, v }: { k: string; v: string }) {
-  return (
-    <div>
-      <div className="label-caps text-[9.5px] text-white/50">{k}</div>
-      <div className="mt-1 text-sm">{v}</div>
-    </div>
   );
 }
 

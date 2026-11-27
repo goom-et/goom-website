@@ -34,12 +34,12 @@ model JournalPost {
 model TeamMember {
   id         String   @id @default(uuid())
   name       String
-  role       String   // E.g. "Co-Founder & Product Lead"
-  discipline String   // Product, Systems, Engineering, Innovation
+  role       String   // E.g. "Co-Founder & Chief Executive Officer"
+  discipline String   // Leadership, Engineering, Growth, Product
   focus      String   // E.g. "Product strategy · Backend"
   bio        String   @db.Text
   imgUrl     String   // Supabase Storage CDN URL or asset path
-  shipping   String   // E.g. "Company product strategy"
+  shipping   String   // Area the founder leads, e.g. "Technical delivery"
   location   String   // E.g. "Addis Ababa"
   tenure     String   // E.g. "Co-Founder"
   signal     String   // E.g. "Architecture · APIs · AI products"

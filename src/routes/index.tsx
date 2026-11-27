@@ -20,10 +20,6 @@ import { LogoMark } from "../components/site/Brand";
 import { GoomVerifyOverview } from "../components/products/GoomVerifyOverview";
 import { cn } from "@/lib/utils";
 import { CONTAINER } from "../components/site/layout";
-import abrehamImg from "../assets/thumbs/team-abreham.jpg";
-import betheImg from "../assets/thumbs/team-bethe.jpg";
-import bisratBImg from "../assets/thumbs/team-bisrat-b.jpg";
-import bisratGImg from "../assets/thumbs/team-bisrat-g.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -46,13 +42,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Home,
 });
-
-const TEAM = [
-  { name: "Abreham", img: abrehamImg },
-  { name: "Bethe", img: betheImg },
-  { name: "Bisrat", img: bisratBImg },
-  { name: "Bisrat", img: bisratGImg },
-];
 
 function Home() {
   return (
@@ -308,16 +297,7 @@ function EngagementCard() {
     <div className="float-card p-4">
       <div className="flex items-center justify-between">
         <p className="label-caps text-[10px] text-neutral-500">Engagement · Week 6</p>
-        <span className="flex -space-x-1.5">
-          {TEAM.map((m, i) => (
-            <img
-              key={i}
-              src={m.img}
-              alt=""
-              className="h-6 w-6 rounded-full object-cover ring-2 ring-white"
-            />
-          ))}
-        </span>
+        <span className="label-caps text-[10px] text-neutral-400">4 founders</span>
       </div>
       <ul className="mt-3 divide-y divide-neutral-100 rounded-[6px] border border-neutral-200">
         {rows.map((r) => (
@@ -444,7 +424,7 @@ function ProductsSection() {
 
 function Studio() {
   const cells = [
-    { v: "4", k: "Senior engineers", sub: "Full ownership, no juniors.", team: true },
+    { v: "4", k: "Senior engineers", sub: "Full ownership, no juniors." },
     { v: "2025", k: "Founded", sub: "In Addis Ababa, Ethiopia." },
     { v: "3+", k: "Continents served", sub: "Clients across time zones." },
     { v: "Friday", k: "Every week", sub: "Production deploys, always." },
@@ -485,19 +465,6 @@ function Studio() {
                 <p className="label-caps text-[10px] text-muted-foreground">{c.k}</p>
                 <p className="mt-6 text-display text-5xl sm:text-6xl">{c.v}</p>
                 <p className="mt-3 text-sm text-muted-foreground">{c.sub}</p>
-                {c.team && (
-                  <div className="mt-5 flex -space-x-2">
-                    {TEAM.map((m, j) => (
-                      <img
-                        key={j}
-                        src={m.img}
-                        alt={m.name}
-                        className="h-8 w-8 rounded-full object-cover ring-2 ring-background"
-                        loading="lazy"
-                      />
-                    ))}
-                  </div>
-                )}
               </div>
             </Reveal>
           ))}

@@ -5,7 +5,7 @@ export interface TeamMemberData {
     id?: string;
     name: string;
     role: string;
-    discipline: "Product" | "Systems" | "Engineering" | "Innovation";
+    discipline: "Leadership" | "Engineering" | "Growth" | "Product";
     focus: string;
     bio: string;
     imgUrl: string;

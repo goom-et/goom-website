@@ -34,21 +34,12 @@ import { posts as staticPosts } from "../lib/journal-data";
 import { supabase } from "../lib/supabase";
 import { uploadAssetToSupabase } from "../lib/api-supabase";
 import { Skeleton } from "../components/ui/skeleton";
-import betheImg from "../assets/team-bethe.jpg";
-import bisratBImg from "../assets/team-bisrat-b.jpg";
-import bisratGImg from "../assets/team-bisrat-g.jpg";
-import abrehamImg from "../assets/team-abreham.jpg";
-
-function resolveTeamAvatar(imgUrl?: string, name?: string): string {
+// Founder photos are not bundled with the site; the list shows a photo only
+// when one was uploaded here, otherwise the member's initial.
+function resolveTeamAvatar(imgUrl?: string, _name?: string): string {
   if (imgUrl && (imgUrl.startsWith("http://") || imgUrl.startsWith("https://") || imgUrl.startsWith("data:"))) {
     return imgUrl;
   }
-  const n = name?.toLowerCase() || "";
-  if (n.includes("bethe")) return betheImg;
-  if (n.includes("abreham")) return abrehamImg;
-  if (n.includes("beriso")) return bisratBImg;
-  if (n.includes("gulelat")) return bisratGImg;
-  if (imgUrl && !imgUrl.startsWith("/team-")) return imgUrl;
   return "";
 }
 
@@ -819,7 +810,7 @@ function AdminDashboard() {
                       <label className="text-mono text-[10px] uppercase text-muted-foreground">Role Title <span className="text-rose-500">*</span></label>
                       <input
                         required
-                        placeholder="e.g. Co-Founder & Systems Lead"
+                        placeholder="e.g. Co-Founder & Chief Technology Officer"
                         value={newMember.role}
                         onChange={(e) => setNewMember({ ...newMember, role: e.target.value })}
                         className="mt-1.5 w-full rounded-[6px] hairline bg-surface/40 p-3.5 text-sm focus:outline-none"
@@ -836,10 +827,10 @@ function AdminDashboard() {
                         onChange={(e) => setNewMember({ ...newMember, discipline: e.target.value as any })}
                         className="mt-1.5 w-full rounded-[6px] hairline bg-surface/40 p-3.5 text-sm focus:outline-none"
                       >
-                        <option value="Product">Product</option>
-                        <option value="Systems">Systems</option>
+                        <option value="Leadership">Leadership</option>
                         <option value="Engineering">Engineering</option>
-                        <option value="Innovation">Innovation</option>
+                        <option value="Growth">Growth</option>
+                        <option value="Product">Product</option>
                       </select>
                     </div>
                     <div>
