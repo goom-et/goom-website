@@ -1,8 +1,10 @@
 import { createFileRoute, useSearch } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
-import { ArrowUpRight, Check, Clock, Globe, Mail, Loader2, UserCheck, Briefcase, ChevronDown, Building2 } from "lucide-react";
+import { ArrowRight, Check, Clock, Globe, Mail, Loader2, UserCheck, Briefcase, ChevronDown, Building2 } from "lucide-react";
 import { PageHero } from "../components/site/SectionHeader";
 import { Reveal } from "../components/site/Reveal";
+import { Mosaic } from "../components/site/Mosaic";
+import { CONTAINER } from "../components/site/layout";
 import { submitContactInquiry, fetchJobOpenings, type JobOpeningData } from "../lib/api-supabase";
 
 export const Route = createFileRoute("/contact")({
@@ -36,6 +38,10 @@ const contactChoices = [
   { id: "client", label: "Client Inquiry", description: "I'm looking to hire Goom or build a product" },
   { id: "candidate", label: "Candidate Application", description: "I'm applying to join the engineering team" },
 ] as const;
+
+/** Shared look for inputs, selects and textareas. */
+const INPUT =
+  "w-full rounded-[4px] border border-border bg-background px-3.5 py-2.5 text-sm placeholder:text-muted-foreground/70 transition-colors focus:border-foreground/60 focus:outline-none focus:ring-2 focus:ring-[var(--blue)]/20";
 
 function Contact() {
   const search = useSearch({ from: "/contact" });
@@ -132,25 +138,25 @@ function Contact() {
         }
       />
 
-      <section className="pb-28 sm:pb-36">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 grid lg:grid-cols-[1.25fr_0.75fr] gap-4 sm:gap-6 items-start">
-          <Reveal className="rounded-3xl hairline bg-background p-6 sm:p-10">
+      <section className="pb-20 sm:pb-28">
+        <div className={`${CONTAINER} grid items-start gap-4 sm:gap-6 lg:grid-cols-[1.25fr_0.75fr]`}>
+          <Reveal className="rounded-[6px] border border-border bg-card p-6 sm:p-10">
             {sent ? (
               <div className="flex flex-col items-start gap-5 py-10">
-                <span className="grid h-11 w-11 place-items-center rounded-full lime-chip">
-                  <Check className="h-5 w-5" />
+                <span className="grid h-11 w-11 place-items-center rounded-[4px] bg-[var(--blue)] text-white">
+                  <Check className="h-5 w-5" strokeWidth={2.5} />
                 </span>
                 <h2 className="text-display text-4xl">
                   {isCandidateMode ? "Application Received." : "Message noted."}
                 </h2>
-                <p className="text-sm text-muted-foreground max-w-md leading-relaxed">
+                <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
                   {isCandidateMode
                     ? "Thanks for reaching out! Our engineering team reads every application directly. Expect a reply within one working day."
                     : "Thanks — we read everything ourselves. Expect a reply within one working day."}
                 </p>
                 <button
                   onClick={() => setSent(false)}
-                  className="text-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground hover:text-foreground transition-colors"
+                  className="label-caps text-muted-foreground transition-colors hover:text-foreground"
                 >
                   {isCandidateMode ? "Submit Another Application" : "Send another note"}
                 </button>
@@ -159,24 +165,22 @@ function Contact() {
               <form onSubmit={handleSubmit} className="space-y-8">
                 {/* 2-CHOICE TOGGLE SELECTOR */}
                 <fieldset>
-                  <legend className="text-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground mb-3">
-                    Select Inquiry Type
-                  </legend>
-                  <div className="grid sm:grid-cols-2 gap-3">
-                    {contactChoices.map((c) => {
+                  <legend className="mb-3 label-caps text-[10.5px] text-muted-foreground">Select Inquiry Type</legend>
+                  <div className="grid overflow-hidden rounded-[4px] border border-border sm:grid-cols-2">
+                    {contactChoices.map((c, i) => {
                       const active = choice === c.id;
                       return (
                         <button
                           type="button"
                           key={c.id}
                           onClick={() => setChoice(c.id as "client" | "candidate")}
-                          className={`flex flex-col text-left p-4 rounded-2xl hairline transition-all ${active
-                            ? "bg-foreground text-background ring-2 ring-foreground/20 shadow-sm"
-                            : "bg-surface/30 hover:bg-surface/70 text-muted-foreground"
-                            }`}
+                          aria-pressed={active}
+                          className={`flex flex-col p-4 text-left transition-colors ${
+                            i > 0 ? "border-t border-border sm:border-l sm:border-t-0" : ""
+                          } ${active ? "bg-foreground text-background" : "bg-background text-muted-foreground hover:bg-surface"}`}
                         >
-                          <div className="flex items-center justify-between w-full">
-                            <span className="font-semibold text-sm">
+                          <div className="flex w-full items-center justify-between">
+                            <span className="text-sm font-semibold">
                               {c.id === "client" ? (
                                 <span className="flex items-center gap-2">
                                   <Building2 className="h-4 w-4" /> {c.label}
@@ -187,9 +191,13 @@ function Contact() {
                                 </span>
                               )}
                             </span>
-                            {active && <Check className="h-4 w-4 text-[var(--lime)] shrink-0" />}
+                            {active && (
+                              <span className="grid h-4 w-4 shrink-0 place-items-center rounded-[3px] bg-[var(--blue)] text-white">
+                                <Check className="h-3 w-3" strokeWidth={3} />
+                              </span>
+                            )}
                           </div>
-                          <span className={`text-xs mt-1.5 leading-snug ${active ? "text-background/80" : "text-muted-foreground/80"}`}>
+                          <span className={`mt-1.5 text-xs leading-snug ${active ? "text-background/75" : "text-muted-foreground/80"}`}>
                             {c.description}
                           </span>
                         </button>
@@ -200,56 +208,57 @@ function Contact() {
 
                 {/* DEDICATED CAREER APPLICATION MODE */}
                 {isCandidateMode ? (
-                  <div className="space-y-6 pt-4 border-t hairline">
-                    <div className="flex items-center justify-between text-xs font-mono text-[var(--lime)] uppercase font-semibold">
+                  <div className="space-y-6 border-t border-border pt-6">
+                    <div className="flex items-center justify-between label-caps text-[var(--blue)]">
                       <span className="flex items-center gap-2">
                         <Briefcase className="h-4 w-4" /> Engineering Candidate Portal
                       </span>
                       <span className="text-[10px] text-muted-foreground">{openRoles.length} Active Positions</span>
                     </div>
 
-                    {/* Enhanced Position Selector Dropdown */}
+                    {/* Position selector */}
                     <div>
-                      <label className="text-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground block mb-2">
+                      <label htmlFor="selectedRole" className="mb-2 block label-caps text-[10.5px] text-muted-foreground">
                         Select Target Role
                       </label>
                       <div className="relative">
                         <select
+                          id="selectedRole"
                           name="selectedRole"
                           value={selectedRole}
                           onChange={(e) => setSelectedRole(e.target.value)}
-                          className="w-full appearance-none rounded-2xl hairline bg-surface/60 px-4 py-3.5 pr-10 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-foreground/20 focus:bg-background transition-colors cursor-pointer"
+                          className={`${INPUT} cursor-pointer appearance-none pr-10 font-medium`}
                         >
                           {openRoles.map((r, rIdx) => (
-                            <option key={rIdx} value={r.title} className="bg-background text-foreground py-2 font-medium">
+                            <option key={rIdx} value={r.title} className="bg-background py-2 font-medium text-foreground">
                               {r.title} — {r.team} ({r.location})
                             </option>
                           ))}
-                          <option value="General Engineering Inquiry" className="bg-background text-foreground py-2 font-medium">
+                          <option value="General Engineering Inquiry" className="bg-background py-2 font-medium text-foreground">
                             General / Other Engineering Role
                           </option>
                         </select>
-                        <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+                        <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                       </div>
                     </div>
 
-                    <div className="grid sm:grid-cols-2 gap-4">
+                    <div className="grid gap-4 sm:grid-cols-2">
                       <Field label="Full Name" name="name" placeholder="Bisrat Beriso" required />
                       <Field label="Email Address" name="email" type="email" placeholder="bisrat@goom.et" required />
                     </div>
 
-                    <div className="grid sm:grid-cols-2 gap-4">
+                    <div className="grid gap-4 sm:grid-cols-2">
                       <Field label="GitHub Profile / Repo Link" name="github" placeholder="https://github.com/username" />
                       <Field label="LinkedIn Profile URL" name="linkedin" placeholder="https://linkedin.com/in/username" />
                     </div>
 
-                    <div className="grid sm:grid-cols-2 gap-4">
+                    <div className="grid gap-4 sm:grid-cols-2">
                       <Field label="Portfolio / Personal Website" name="portfolio" placeholder="https://yourwebsite.com" />
                       <Field label="Resume / CV Link" name="resume" placeholder="https://drive.google.com/file/..." />
                     </div>
 
                     <div>
-                      <label htmlFor="brief" className="text-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                      <label htmlFor="brief" className="label-caps text-[10.5px] text-muted-foreground">
                         Tell us about your last great ship
                       </label>
                       <textarea
@@ -258,21 +267,21 @@ function Contact() {
                         rows={5}
                         required
                         placeholder="What systems have you built? What tools or architecture are you proud of? Why Goom?"
-                        className="mt-2.5 w-full rounded-2xl hairline bg-surface/40 p-4 text-sm leading-relaxed placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-foreground/20 transition-colors"
+                        className={`${INPUT} mt-2 leading-relaxed`}
                       />
                     </div>
                   </div>
                 ) : (
                   /* CLIENT INQUIRY MODE */
-                  <div className="space-y-6 pt-4 border-t hairline">
-                    <div className="grid sm:grid-cols-2 gap-4">
+                  <div className="space-y-6 border-t border-border pt-6">
+                    <div className="grid gap-4 sm:grid-cols-2">
                       <Field label="Your Name" name="name" placeholder="Alex Rivers" required />
                       <Field label="Work Email" name="email" type="email" placeholder="alex@company.com" required />
                     </div>
                     <Field label="Company / Organization" name="company" placeholder="e.g. Acme Corp (Optional)" />
 
                     <div>
-                      <label htmlFor="brief" className="text-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                      <label htmlFor="brief" className="label-caps text-[10.5px] text-muted-foreground">
                         The Project Brief
                       </label>
                       <textarea
@@ -281,7 +290,7 @@ function Contact() {
                         rows={6}
                         required
                         placeholder="What are you building, what's in the way, and when does it need to be live?"
-                        className="mt-2.5 w-full rounded-2xl hairline bg-surface/40 p-4 text-sm leading-relaxed placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-foreground/20 transition-colors"
+                        className={`${INPUT} mt-2 leading-relaxed`}
                       />
                     </div>
                   </div>
@@ -291,17 +300,17 @@ function Contact() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="group inline-flex items-center gap-2 rounded-full bg-foreground text-background px-6 py-3.5 text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-50"
+                    className="group inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-[3px] bg-foreground px-5 label-caps text-background transition-opacity hover:opacity-85 disabled:opacity-50"
                   >
                     {submitting ? (
                       <>
-                        <Loader2 className="h-4 w-4 animate-spin" />
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
                         {isCandidateMode ? "Submitting Application..." : "Submitting..."}
                       </>
                     ) : (
                       <>
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                         {isCandidateMode ? "Submit Job Application" : "Send Client Message"}
-                        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </>
                     )}
                   </button>
@@ -309,7 +318,7 @@ function Contact() {
                     Or email directly at{" "}
                     <a
                       href="mailto:hello@goom.et"
-                      className="underline decoration-border underline-offset-4 hover:text-foreground transition-colors"
+                      className="underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
                     >
                       hello@goom.et
                     </a>
@@ -321,41 +330,47 @@ function Contact() {
 
           {/* Sidebar */}
           <div className="space-y-4">
-            <Reveal delay={80} className="rounded-3xl bg-foreground text-background p-8">
-              {isCandidateMode ? <Briefcase className="h-5 w-5 text-[var(--lime)]" /> : <Mail className="h-5 w-5" />}
-              <div className="mt-6 text-mono text-[11px] uppercase tracking-[0.16em] text-background/60">
-                {isCandidateMode ? "Direct Careers Desk" : "Email"}
+            <Reveal delay={80}>
+              <div className="relative grid min-h-[260px] place-items-center overflow-hidden rounded-[6px] p-6">
+                <Mosaic cols={16} rows={12} seed={isCandidateMode ? 61 : 43} glow={[0.5, 0.5]} />
+                <a
+                  href={isCandidateMode ? "mailto:careers@goom.et" : "mailto:hello@goom.et"}
+                  className="float-card relative block w-full max-w-xs p-5 transition-transform duration-300 hover:-translate-y-0.5"
+                >
+                  <span className="grid h-9 w-9 place-items-center rounded-[4px] bg-[#0b0d12] text-white">
+                    {isCandidateMode ? <Briefcase className="h-4 w-4" /> : <Mail className="h-4 w-4" />}
+                  </span>
+                  <span className="mt-5 block label-caps text-[10px] text-neutral-500">
+                    {isCandidateMode ? "Direct Careers Desk" : "Email"}
+                  </span>
+                  <span className="mt-1.5 block text-display text-2xl">
+                    {isCandidateMode ? "careers@goom.et" : "hello@goom.et"}
+                  </span>
+                </a>
               </div>
-              <a
-                href={isCandidateMode ? "mailto:careers@goom.et" : "mailto:hello@goom.et"}
-                className="mt-2 block text-display text-2xl hover:opacity-80 transition-opacity"
-              >
-                {isCandidateMode ? "careers@goom.et" : "hello@goom.et"}
-              </a>
             </Reveal>
 
-            <Reveal delay={160} className="rounded-3xl hairline bg-background p-8">
-              <Clock className="h-5 w-5" />
-              <div className="mt-6 text-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-                Reply time
+            <Reveal delay={160}>
+              <div className="divide-y divide-border rounded-[6px] border border-border bg-card">
+                <div className="p-6 sm:p-8">
+                  <Clock className="h-5 w-5 text-[var(--blue)]" />
+                  <div className="mt-6 label-caps text-[10.5px] text-muted-foreground">Reply time</div>
+                  <div className="mt-2 text-display text-3xl">One working day.</div>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    {isCandidateMode
+                      ? "Every application is evaluated by an engineering lead."
+                      : "Every message is read by an engineer, not a funnel."}
+                  </p>
+                </div>
+                <div className="p-6 sm:p-8">
+                  <Globe className="h-5 w-5 text-[var(--blue)]" />
+                  <div className="mt-6 label-caps text-[10.5px] text-muted-foreground">Where we work</div>
+                  <div className="mt-2 text-display text-3xl">Remote-first.</div>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    Based in Addis Ababa, working across European and North American hours.
+                  </p>
+                </div>
               </div>
-              <div className="mt-2 text-display text-3xl">One working day.</div>
-              <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                {isCandidateMode
-                  ? "Every application is evaluated by an engineering lead."
-                  : "Every message is read by an engineer, not a funnel."}
-              </p>
-            </Reveal>
-
-            <Reveal delay={240} className="rounded-3xl hairline bg-surface/60 p-8">
-              <Globe className="h-5 w-5" />
-              <div className="mt-6 text-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-                Where we work
-              </div>
-              <div className="mt-2 text-display text-3xl">Remote-first.</div>
-              <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                Based in Addis Ababa, working across European and North American hours.
-              </p>
             </Reveal>
           </div>
         </div>
@@ -379,10 +394,7 @@ function Field({
 }) {
   return (
     <div>
-      <label
-        htmlFor={name}
-        className="text-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground"
-      >
+      <label htmlFor={name} className="label-caps text-[10.5px] text-muted-foreground">
         {label}
       </label>
       <input
@@ -391,7 +403,7 @@ function Field({
         type={type}
         required={required}
         placeholder={placeholder}
-        className="mt-2.5 w-full rounded-2xl hairline bg-surface/40 px-4 py-3 text-sm placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-foreground/20 focus:bg-background transition-colors"
+        className={`${INPUT} mt-2`}
       />
     </div>
   );

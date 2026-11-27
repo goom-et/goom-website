@@ -1,8 +1,12 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { CalendarCheck, Check, Rocket, Scale, UserCheck } from "lucide-react";
 import { PageHero } from "../components/site/SectionHeader";
 import { Reveal } from "../components/site/Reveal";
 import { ClosingCTA } from "../components/site/ClosingCTA";
+import { CenteredTitle } from "../components/site/Eyebrow";
+import { IsoIcon } from "../components/site/IsoIcon";
+import { CONTAINER } from "../components/site/layout";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/process")({
   head: () => ({
@@ -73,18 +77,22 @@ const steps = [
 
 const principles = [
   {
+    icon: UserCheck,
     t: "Senior engineers only",
     b: "Whoever designs the system also debugs it at 2am. No handoffs to junior talent mid-build.",
   },
   {
+    icon: Rocket,
     t: "Production from day one",
     b: "We deploy to production in week one — even if it's a stub. The environment is never a surprise.",
   },
   {
+    icon: CalendarCheck,
     t: "Weekly demos, always",
     b: "Every Friday, something ships. Even on slow weeks, you see real progress.",
   },
   {
+    icon: Scale,
     t: "Honest scope",
     b: "We tell you what won't fit before you ask. Scope creep is a communication failure we refuse to accept.",
   },
@@ -94,46 +102,58 @@ function Process() {
   return (
     <>
       <PageHero
-        eyebrow="PROCESS"
-        title={<>How we <span className="italic">actually work.</span></>}
+        eyebrow="Process"
+        title={
+          <>
+            How we <span className="italic">actually work.</span>
+          </>
+        }
         description="No magic. Just senior engineers shipping in tight loops, with the discipline that makes those loops feel slow."
       />
 
-      {/* ── Steps ────────────────────────────────────────────────────────── */}
-      <section className="pb-20">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 space-y-4">
+      {/* ── Steps: one bordered timeline ─────────────────────────────────── */}
+      <section className={`${CONTAINER} pb-20 sm:pb-28`}>
+        <ol className="overflow-hidden rounded-[6px] border border-border">
           {steps.map((s, i) => (
-            <Reveal key={s.n} delay={i * 80}>
+            <Reveal as="li" key={s.n} delay={i * 80}>
               <div
-                className={`rounded-3xl hairline p-8 sm:p-10 grid sm:grid-cols-[100px_1fr] gap-6 sm:gap-10 ${s.highlighted ? "bg-foreground text-background" : "bg-background"
-                  }`}
+                className={cn(
+                  "grid gap-6 p-7 sm:grid-cols-[180px_1fr] sm:gap-10 sm:p-10",
+                  i > 0 && "border-t border-border",
+                  s.highlighted && "bg-surface",
+                )}
               >
                 {/* Step number + duration */}
                 <div>
-                  <div className={`text-display text-5xl ${s.highlighted ? "" : ""}`}>{s.n}</div>
-                  <div className={`mt-2 text-mono text-[10px] ${s.highlighted ? "text-background/50" : "text-muted-foreground"}`}>
-                    {s.duration.toUpperCase()}
+                  <div className="text-display text-5xl sm:text-6xl">{s.n}</div>
+                  <div className="mt-3 inline-flex items-center gap-2 label-caps text-[10px] text-muted-foreground">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--blue)]" />
+                    {s.duration}
                   </div>
+                  {s.highlighted && (
+                    <div className="mt-3">
+                      <span className="rounded-[3px] bg-[var(--blue)] px-1.5 py-0.5 label-caps text-[9.5px] text-white">
+                        Starts here
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Content */}
                 <div>
                   <h3 className="text-display text-3xl sm:text-4xl">{s.t}</h3>
-                  <p className={`mt-3 text-base leading-relaxed ${s.highlighted ? "text-background/70" : "text-muted-foreground"}`}>
+                  <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
                     {s.body}
                   </p>
 
                   {/* Deliverables */}
-                  <div className="mt-6 grid sm:grid-cols-2 gap-2">
+                  <div className="mt-7 grid gap-x-6 gap-y-3 sm:grid-cols-2">
                     {s.deliverables.map((d) => (
-                      <div key={d} className="flex items-start gap-2.5">
-                        <CheckCircle2
-                          className={`h-4 w-4 mt-0.5 shrink-0 ${s.highlighted ? "text-[var(--lime)]" : "text-foreground/40"
-                            }`}
-                        />
-                        <span className={`text-sm leading-snug ${s.highlighted ? "text-background/75" : "text-muted-foreground"}`}>
-                          {d}
+                      <div key={d} className="flex items-start gap-3">
+                        <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-[3px] bg-foreground text-background">
+                          <Check className="h-3 w-3" strokeWidth={3} />
                         </span>
+                        <span className="text-sm leading-snug">{d}</span>
                       </div>
                     ))}
                   </div>
@@ -141,25 +161,38 @@ function Process() {
               </div>
             </Reveal>
           ))}
-        </div>
+        </ol>
       </section>
 
-      {/* ── Principles ───────────────────────────────────────────────────── */}
-      <section className="py-20 border-t hairline bg-surface/60">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+      {/* ── Principles: black band ───────────────────────────────────────── */}
+      <section className="bg-[#0a0a0b] py-20 text-white sm:py-28 dark:border-y dark:border-white/10 dark:bg-black">
+        <div className={CONTAINER}>
           <Reveal>
-            <div className="text-mono text-[11px] text-muted-foreground">HOW WE THINK</div>
-            <h2 className="mt-4 text-display text-3xl sm:text-4xl">
-              Principles that run <span className="italic">under every engagement.</span>
-            </h2>
+            <CenteredTitle
+              tone="light"
+              eyebrow="How we think"
+              title="Principles that run"
+              muted="under every engagement."
+            />
           </Reveal>
 
-          <div className="mt-10 grid sm:grid-cols-2 gap-4">
+          <div className="mt-14 grid border border-white/10 sm:grid-cols-2 lg:grid-cols-4">
             {principles.map((p, i) => (
-              <Reveal key={p.t} delay={i * 70}>
-                <div className="rounded-2xl hairline bg-background p-6 h-full">
-                  <h4 className="text-display text-xl">{p.t}</h4>
-                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{p.b}</p>
+              <Reveal key={p.t} delay={i * 70} className="h-full">
+                <div
+                  className={cn(
+                    "flex h-full min-h-[280px] flex-col border-white/10 p-7 transition-colors hover:bg-white/[0.03]",
+                    i > 0 && "border-t border-white/10 sm:border-t-0",
+                    i % 2 === 1 && "sm:border-l",
+                    i >= 2 && "sm:border-t lg:border-t-0",
+                    i === 2 && "lg:border-l",
+                  )}
+                >
+                  <IsoIcon icon={p.icon} />
+                  <div className="mt-auto pt-10">
+                    <h3 className="text-display text-xl">{p.t}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-white/55">{p.b}</p>
+                  </div>
                 </div>
               </Reveal>
             ))}
