@@ -1,7 +1,12 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowUpRight, Clock } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { Reveal } from "../components/site/Reveal";
-import { posts, tagColors } from "../lib/journal-data";
+import { Eyebrow } from "../components/site/Eyebrow";
+import { Btn } from "../components/site/Btn";
+import { Mosaic } from "../components/site/Mosaic";
+import { LogoMark } from "../components/site/Brand";
+import { CONTAINER } from "../components/site/layout";
+import { posts } from "../lib/journal-data";
 
 // Re-export for journal.index.tsx
 export { posts } from "../lib/journal-data";
@@ -176,127 +181,136 @@ function ArticlePage() {
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────────────────── */}
-      <section className="relative pt-28 sm:pt-44 pb-12 sm:pb-20 overflow-hidden">
-        <div className="absolute inset-0 grain-bg opacity-30 pointer-events-none" />
-        <div className="relative mx-auto max-w-3xl px-4 sm:px-6">
-          <Reveal>
-            <Link
-              to="/journal"
-              className="inline-flex items-center gap-2 text-mono text-[11px] text-muted-foreground hover:text-foreground transition-colors mb-8"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" /> Back to Journal
-            </Link>
-          </Reveal>
-
-          <Reveal delay={60}>
-            <div className="flex items-center gap-3 flex-wrap">
-              <span
-                className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-mono text-[10px] uppercase tracking-wider font-medium ${tagColors[post.tag] ?? "bg-surface text-muted-foreground"}`}
+      <section className="border-b border-border">
+        <div className={`${CONTAINER} pb-12 pt-12 sm:pb-16 sm:pt-20`}>
+          <div className="mx-auto max-w-3xl">
+            <Reveal>
+              <Link
+                to="/journal"
+                className="mb-10 inline-flex items-center gap-2 label-caps text-muted-foreground transition-colors hover:text-foreground"
               >
-                {post.tag}
-              </span>
-              <span className="text-mono text-[11px] text-muted-foreground">{post.date}</span>
-              <span className="flex items-center gap-1 text-mono text-[11px] text-muted-foreground">
-                <Clock className="h-3 w-3" /> {post.read}
-              </span>
-            </div>
-          </Reveal>
+                <ArrowLeft className="h-3.5 w-3.5" /> Back to Journal
+              </Link>
+            </Reveal>
 
-          <Reveal delay={120}>
-            <h1 className="mt-6 text-display text-3xl sm:text-5xl lg:text-6xl leading-[0.95]">
-              {post.title}
-            </h1>
-          </Reveal>
-
-          <Reveal delay={180}>
-            <p className="mt-6 text-lg sm:text-xl text-muted-foreground leading-relaxed">
-              {post.excerpt}
-            </p>
-          </Reveal>
-
-          <Reveal delay={220}>
-            <div className="mt-8 pt-8 border-t hairline flex items-center gap-3">
-              <div className="grid h-9 w-9 place-items-center rounded-full bg-foreground text-background text-xs font-bold">
-                G
+            <Reveal delay={60}>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <Eyebrow>{post.tag}</Eyebrow>
+                <span className="label-caps text-[10.5px] text-muted-foreground">{post.date}</span>
+                <span className="flex items-center gap-1 label-caps text-[10.5px] text-muted-foreground">
+                  <Clock className="h-3 w-3" /> {post.read}
+                </span>
               </div>
-              <div>
-                <div className="text-sm font-medium">Goom Engineering</div>
-                <div className="text-mono text-[10px] text-muted-foreground">GOOM STUDIO</div>
+            </Reveal>
+
+            <Reveal delay={120}>
+              <h1 className="mt-6 text-balance text-display text-4xl sm:text-5xl lg:text-6xl lg:leading-[1.05]">
+                {post.title}
+              </h1>
+            </Reveal>
+
+            <Reveal delay={180}>
+              <p className="mt-6 text-pretty text-lg leading-relaxed text-muted-foreground sm:text-xl">{post.excerpt}</p>
+            </Reveal>
+
+            <Reveal delay={220}>
+              <div className="mt-8 flex items-center gap-3 border-t border-border pt-8">
+                <span className="grid h-9 w-9 place-items-center rounded-[4px] bg-foreground">
+                  <LogoMark className="h-4 w-auto invert dark:invert-0" />
+                </span>
+                <div>
+                  <div className="text-sm font-medium">Goom Engineering</div>
+                  <div className="label-caps text-[10px] text-muted-foreground">Goom Studio</div>
+                </div>
               </div>
+            </Reveal>
+          </div>
+        </div>
+        <div className="relative h-14 overflow-hidden border-t border-border sm:h-20" aria-hidden="true">
+          <Mosaic cols={80} rows={4} seed={seedFrom(post.slug)} glow={[0.82, 0.5]} />
+        </div>
+      </section>
+
+      {/* ── Body ─────────────────────────────────────────────────────── */}
+      <section className="py-14 sm:py-20">
+        <div className={CONTAINER}>
+          <div className="mx-auto max-w-3xl">
+            {body ? (
+              <div className="space-y-8">
+                {body.sections.map((section, i) => (
+                  <Reveal key={i} delay={i * 40}>
+                    {section.heading && (
+                      <h2 className="mb-4 mt-12 text-display text-2xl first:mt-0 sm:text-3xl">{section.heading}</h2>
+                    )}
+                    <p className="text-base leading-[1.8] text-foreground/75 sm:text-lg">{section.body}</p>
+                  </Reveal>
+                ))}
+              </div>
+            ) : (
+              <Reveal>
+                <p className="text-lg text-muted-foreground">Full article coming soon.</p>
+              </Reveal>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* ── More articles ──────────────────────────────────────────────── */}
+      <section className="border-t border-border py-14 sm:py-20">
+        <div className={CONTAINER}>
+          <Reveal>
+            <Eyebrow>More from the journal</Eyebrow>
+          </Reveal>
+          <Reveal delay={80}>
+            <div className="mt-8 grid overflow-hidden rounded-[6px] border border-border sm:grid-cols-2">
+              {posts
+                .filter((p) => p.slug !== post.slug)
+                .slice(0, 2)
+                .map((p, i) => (
+                  <Link
+                    key={p.slug}
+                    to="/journal/$slug"
+                    params={{ slug: p.slug }}
+                    className={`group flex flex-col p-6 transition-colors hover:bg-surface sm:p-8 ${
+                      i > 0 ? "border-t border-border sm:border-l sm:border-t-0" : ""
+                    }`}
+                  >
+                    <div className="label-caps text-[10px] text-muted-foreground">
+                      {p.tag} · {p.date}
+                    </div>
+                    <div className="mt-3 text-display text-2xl leading-tight">{p.title}</div>
+                    <div className="mt-6 inline-flex items-center gap-1.5 label-caps text-muted-foreground transition-colors group-hover:text-[var(--blue)]">
+                      Read <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </div>
+                  </Link>
+                ))}
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* ── Body ─────────────────────────────────────────────────────── */}
-      <section className="pb-32">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          {body ? (
-            <div className="max-w-none space-y-8">
-              {body.sections.map((section, i) => (
-                <Reveal key={i} delay={i * 40}>
-                  {section.heading && (
-                    <h2 className="text-display text-2xl sm:text-3xl mt-12 mb-4 first:mt-0">
-                      {section.heading}
-                    </h2>
-                  )}
-                  <p className="text-base sm:text-lg text-muted-foreground leading-[1.75]">
-                    {section.body}
-                  </p>
-                </Reveal>
-              ))}
-            </div>
-          ) : (
-            <Reveal>
-              <p className="text-muted-foreground text-lg">Full article coming soon.</p>
-            </Reveal>
-          )}
-
-          {/* ── End CTA ──────────────────────────────────────────────── */}
-          <Reveal delay={200}>
-            <div className="mt-20 pt-12 border-t hairline flex flex-col sm:flex-row gap-6 sm:items-center sm:justify-between">
-              <div>
-                <div className="text-mono text-[11px] text-muted-foreground">HAVE A BUILD IN MIND?</div>
-                <div className="mt-1 text-display text-2xl">Let's talk.</div>
-              </div>
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-5 py-3 text-sm font-medium hover:opacity-90 transition-opacity"
-              >
-                Start a project <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </Reveal>
-
-          {/* ── More articles ─────────────────────────────────────────── */}
-          <Reveal delay={260}>
-            <div className="mt-16">
-              <div className="text-mono text-[11px] text-muted-foreground mb-6">MORE FROM THE JOURNAL</div>
-              <div className="grid sm:grid-cols-2 gap-4">
-                {posts
-                  .filter((p) => p.slug !== post.slug)
-                  .slice(0, 2)
-                  .map((p) => (
-                    <Link
-                      key={p.slug}
-                      to="/journal/$slug"
-                      params={{ slug: p.slug }}
-                      className="group rounded-2xl hairline bg-background p-5 hover:bg-surface transition-colors"
-                    >
-                      <div className="text-mono text-[10px] text-muted-foreground">{p.tag.toUpperCase()} · {p.date}</div>
-                      <div className="mt-2 text-display text-xl leading-tight group-hover:text-foreground transition-colors">
-                        {p.title}
-                      </div>
-                      <div className="mt-3 inline-flex items-center gap-1 text-mono text-[11px] text-muted-foreground group-hover:text-foreground transition-colors">
-                        Read <ArrowUpRight className="h-3 w-3" />
-                      </div>
-                    </Link>
-                  ))}
-              </div>
+      {/* ── End CTA ──────────────────────────────────────────────────── */}
+      <section className="relative overflow-hidden border-t border-border">
+        <Mosaic cols={40} rows={10} seed={seedFrom(post.slug) + 5} glow={[0.5, 0.5]} />
+        <div className="relative flex justify-center px-5 py-16 sm:py-24">
+          <Reveal className="w-full max-w-md">
+            <div className="float-card p-7 text-center sm:p-9">
+              <div className="label-caps text-[10.5px] text-neutral-500">Have a build in mind?</div>
+              <div className="mt-2 text-display text-3xl sm:text-4xl">Let's talk.</div>
+              <Btn to="/contact" lead className="mt-6 bg-[#0b0d12] text-white">
+                Start a project
+              </Btn>
             </div>
           </Reveal>
         </div>
       </section>
     </>
   );
+}
+
+/** A stable small number from a string, so each article gets its own mosaic. */
+function seedFrom(text: string) {
+  let h = 0;
+  for (let i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) | 0;
+  return Math.abs(h) % 997;
 }

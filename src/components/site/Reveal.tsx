@@ -11,6 +11,7 @@ type RevealProps = {
 export function Reveal({ children, delay = 0, className = "", as: Tag = "div", y = 24 }: RevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [shown, setShown] = useState(false);
+  const [instant, setInstant] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -22,6 +23,7 @@ export function Reveal({ children, delay = 0, className = "", as: Tag = "div", y
       window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce || typeof IntersectionObserver === "undefined") {
+      setInstant(true);
       setShown(true);
       return;
     }
@@ -61,7 +63,9 @@ export function Reveal({ children, delay = 0, className = "", as: Tag = "div", y
     transitionDelay: `${delay}ms`,
     transform: shown ? "translate3d(0,0,0)" : `translate3d(0,${y}px,0)`,
     opacity: shown ? 1 : 0,
-    transition: "opacity 800ms cubic-bezier(0.16,1,0.3,1), transform 800ms cubic-bezier(0.16,1,0.3,1)",
+    transition: instant
+      ? "none"
+      : "opacity 800ms cubic-bezier(0.16,1,0.3,1), transform 800ms cubic-bezier(0.16,1,0.3,1)",
     willChange: "opacity, transform",
   };
 

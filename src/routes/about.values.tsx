@@ -1,6 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ClosingCTA } from "../components/site/ClosingCTA";
 import { Reveal } from "../components/site/Reveal";
+import { CenteredTitle } from "../components/site/Eyebrow";
+import { CONTAINER } from "../components/site/layout";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/about/values")({
   head: () => ({
@@ -21,40 +24,54 @@ const values = [
   { n: "06", t: "Respect the user's attention.", b: "Performance is a feature. Latency is a tax we refuse to pass on." },
 ];
 
+/** Borders for a bordered-cell grid: 1 column, 2 from sm, 3 from lg. */
+function cellBorders(i: number) {
+  return cn(
+    i > 0 && "border-t border-border",
+    // two columns
+    i === 1 && "sm:border-t-0",
+    i % 2 === 1 && "sm:border-l",
+    // three columns
+    i < 3 && "lg:border-t-0",
+    i >= 3 && "lg:border-t",
+    i % 3 === 0 ? "lg:border-l-0" : "lg:border-l",
+  );
+}
+
 function Values() {
   return (
     <>
       <section className="py-16 sm:py-24">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <Reveal className="text-center">
-          <div className="text-mono text-[11px] text-muted-foreground">SIX PRINCIPLES</div>
-          <h2 className="mx-auto mt-4 max-w-2xl text-display text-3xl sm:text-5xl leading-[0.98]">
-            What decides <span className="italic">what we build.</span>
-          </h2>
-        </Reveal>
+        <div className={CONTAINER}>
+          <Reveal>
+            <CenteredTitle eyebrow="Six principles" title="What decides" muted="what we build." />
+          </Reveal>
 
-        <div className="mt-14 rounded-3xl hairline bg-background overflow-hidden divide-y divide-border">
-          {values.map((v, i) => (
-            <Reveal
-              key={v.n}
-              delay={i * 60}
-              className="group relative grid sm:grid-cols-[auto_1fr] gap-3 sm:gap-10 items-baseline px-6 sm:px-10 py-8 sm:py-10 transition-colors duration-500 hover:bg-surface/60"
-            >
-              <span className="text-mono text-[11px] text-muted-foreground sm:pt-3">{v.n}</span>
-              <div>
-                <h4 className="text-display text-3xl sm:text-[40px] leading-[1.05]">{v.t}</h4>
-                <p className="mt-3 max-w-2xl text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  {v.b}
-                </p>
-              </div>
-              <span className="pointer-events-none absolute left-0 top-0 h-full w-[3px] bg-[var(--lime)] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            </Reveal>
-          ))}
+          <div className="mt-14 grid border border-border sm:grid-cols-2 lg:grid-cols-3">
+            {values.map((v, i) => (
+              <Reveal key={v.n} delay={i * 60} className="h-full">
+                <div
+                  className={cn(
+                    "group relative flex h-full flex-col p-6 transition-colors duration-500 hover:bg-surface sm:min-h-[240px] sm:p-8",
+                    cellBorders(i),
+                  )}
+                >
+                  <span
+                    className="pointer-events-none absolute left-0 top-0 h-[2px] w-full bg-[var(--blue)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                    aria-hidden="true"
+                  />
+                  <span className="font-mono text-[11px] text-[var(--blue)]">{v.n}</span>
+                  <div className="mt-auto pt-5 sm:pt-10">
+                    <h3 className="text-display text-2xl sm:text-[1.75rem] leading-[1.15]">{v.t}</h3>
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">{v.b}</p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
       <ClosingCTA />
     </>
   );
 }
-

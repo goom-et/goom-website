@@ -85,7 +85,7 @@ export function MegaMenu({
         }`}
       >
         <div
-          className={`w-[min(92vw,720px)] rounded-3xl hairline bg-background/95 backdrop-blur-2xl shadow-[0_24px_80px_-30px_rgba(0,0,0,0.25)] origin-top transition-all duration-300 ${
+          className={`w-[min(92vw,720px)] rounded-[6px] border border-border bg-background shadow-[0_24px_60px_-30px_rgba(0,0,0,0.3)] origin-top transition-all duration-300 ${
             open
               ? "opacity-100 translate-y-0 scale-100"
               : "opacity-0 -translate-y-1 scale-[0.98]"
@@ -95,7 +95,7 @@ export function MegaMenu({
             <div className="p-5 sm:p-6">
               {sections.map((section) => (
                 <div key={section.heading} className="mb-3 last:mb-0">
-                  <div className="px-3 pb-2 text-mono text-[10px] tracking-[0.14em] text-muted-foreground">
+                  <div className="px-3 pb-2 label-caps text-[10px] text-muted-foreground">
                     {section.heading.toUpperCase()}
                   </div>
                   <ul className="grid sm:grid-cols-2 gap-1">
@@ -103,10 +103,10 @@ export function MegaMenu({
                       <li key={item.to}>
                         <Link
                           to={item.to}
-                          className="group/item flex items-start gap-3 rounded-xl px-3 py-2.5 hover:bg-surface transition-colors"
+                          className="group/item flex items-start gap-3 rounded-[4px] px-3 py-2.5 hover:bg-surface transition-colors"
                         >
                           {item.icon && (
-                            <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg hairline group-hover/item:bg-foreground group-hover/item:text-background transition-colors">
+                            <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-[4px] border border-border group-hover/item:bg-foreground group-hover/item:text-background transition-colors">
                               {item.icon}
                             </span>
                           )}
@@ -116,7 +116,7 @@ export function MegaMenu({
                                 {item.label}
                               </span>
                               {item.tag && (
-                                <span className="text-mono text-[9px] uppercase tracking-wider rounded-full lime-chip px-1.5 py-0.5">
+                                <span className="rounded-[3px] bg-[var(--blue)] px-1.5 py-0.5 label-caps text-[9px] text-white">
                                   {item.tag}
                                 </span>
                               )}
@@ -138,21 +138,21 @@ export function MegaMenu({
             {feature && (
               <Link
                 to={feature.to}
-                className="group/feature relative overflow-hidden rounded-3xl m-3 ml-0 bg-foreground text-background p-6 flex flex-col justify-between min-h-[200px]"
+                className="group/feature relative overflow-hidden rounded-[4px] m-3 ml-0 bg-foreground text-background p-6 flex flex-col justify-between min-h-[200px]"
               >
-                <span className="pointer-events-none absolute -bottom-16 -right-16 h-44 w-44 rounded-full bg-[var(--lime)] opacity-25 blur-3xl transition-opacity duration-500 group-hover/feature:opacity-50" />
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-[var(--blue)] transition-all duration-500 group-hover/feature:h-1.5" />
                 <div className="relative">
-                  <div className="text-mono text-[10px] text-background/60">
+                  <div className="label-caps text-[10px] text-background/60">
                     {feature.eyebrow.toUpperCase()}
                   </div>
-                  <div className="mt-3 text-display text-2xl leading-tight">
+                  <div className="mt-3 text-display text-2xl leading-tight text-background">
                     {feature.title}
                   </div>
                   <p className="mt-2 text-xs text-background/70 leading-relaxed">
                     {feature.body}
                   </p>
                 </div>
-                <div className="relative inline-flex items-center gap-1.5 text-mono text-[11px] mt-4">
+                <div className="relative inline-flex items-center gap-1.5 label-caps mt-4">
                   {feature.cta}
                   <ArrowUpRight className="h-3 w-3 transition-transform group-hover/feature:translate-x-0.5 group-hover/feature:-translate-y-0.5" />
                 </div>

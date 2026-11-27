@@ -10,12 +10,14 @@ import { brandConfig } from "../../brand.config";
  * `tone="invert"` applies CSS invert for use on dark (foreground) backgrounds.
  */
 
-type Tone = "default" | "invert";
+type Tone = "default" | "invert" | "white";
 
 const toneClass = (tone: Tone) =>
-  tone === "invert"
-    ? "brightness-0 invert dark:invert-0" // White in light mode (on dark bg), Black in dark mode (on light bg)
-    : "dark:brightness-0 dark:invert";    // Black in light mode (on light bg), White in dark mode (on dark bg)
+  tone === "white"
+    ? "brightness-0 invert" // Always white (on surfaces that stay dark in both themes)
+    : tone === "invert"
+      ? "brightness-0 invert dark:invert-0" // White in light mode (on dark bg), Black in dark mode (on light bg)
+      : "dark:brightness-0 dark:invert"; // Black in light mode (on light bg), White in dark mode (on dark bg)
 
 /** The standalone icon mark — used in the nav and tight spots. */
 export function LogoMark({

@@ -1,7 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ArrowUpRight, Download, Mail } from "lucide-react";
 import { ClosingCTA } from "../components/site/ClosingCTA";
-import { ArrowUpRight, Download } from "lucide-react";
 import { Reveal } from "../components/site/Reveal";
+import { Eyebrow } from "../components/site/Eyebrow";
+import { Mosaic } from "../components/site/Mosaic";
+import { CONTAINER } from "../components/site/layout";
 
 export const Route = createFileRoute("/about/press")({
   head: () => ({
@@ -30,52 +33,71 @@ function Press() {
   return (
     <>
       <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 grid lg:grid-cols-[1.4fr_1fr] gap-10">
+        <div className={`${CONTAINER} grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16`}>
+          {/* Mentions */}
           <div>
             <Reveal>
-              <div className="text-mono text-[11px] text-muted-foreground">PRESS · IN THE WILD</div>
+              <Eyebrow>Press · In the wild</Eyebrow>
             </Reveal>
-            <Reveal delay={100} className="mt-6 rounded-3xl hairline bg-background overflow-hidden divide-y hairline">
-              {mentions.map((m, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  className="group grid grid-cols-[auto_1fr_auto] items-center gap-6 p-6 sm:p-8 hover:bg-surface transition-colors"
-                >
-                  <div className="text-mono text-[11px] text-muted-foreground">{m.d}</div>
-                  <div>
-                    <div className="text-display text-2xl sm:text-3xl leading-tight">{m.t}</div>
-                    <div className="text-mono text-[11px] text-muted-foreground mt-1">{m.src.toUpperCase()}</div>
-                  </div>
-                  <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-all group-hover:text-foreground group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </a>
-              ))}
+            <Reveal delay={100} className="mt-6 block">
+              <ul className="border-t border-border">
+                {mentions.map((m) => (
+                  <li key={m.t} className="border-b border-border">
+                    <a
+                      href="#"
+                      className="group grid grid-cols-[auto_1fr_auto] items-start gap-4 py-6 transition-colors hover:bg-surface sm:items-center sm:gap-6 sm:px-4 sm:py-8"
+                    >
+                      <span className="pt-1 font-mono text-[11px] text-muted-foreground sm:pt-0">{m.d}</span>
+                      <span>
+                        <span className="block text-display text-2xl leading-tight sm:text-3xl">{m.t}</span>
+                        <span className="mt-2 block label-caps text-[10px] text-muted-foreground">{m.src}</span>
+                      </span>
+                      <ArrowUpRight className="mt-1 h-4 w-4 text-muted-foreground transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--blue)] sm:mt-0" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </Reveal>
           </div>
 
-          <div className="space-y-4">
+          {/* Assets + inquiries */}
+          <div>
             <Reveal>
-              <div className="text-mono text-[11px] text-muted-foreground">BRAND ASSETS</div>
+              <Eyebrow>Brand assets</Eyebrow>
             </Reveal>
-            {assets.map((a, i) => (
-              <Reveal key={a.t} delay={i * 90}>
-                <a
-                  href="#"
-                  className="group flex items-center gap-4 rounded-2xl hairline bg-background p-5 hover:bg-surface transition-colors"
-                >
-                  <div className="grid h-10 w-10 place-items-center rounded-full hairline group-hover:lime-chip group-hover:border-transparent transition-colors">
-                    <Download className="h-4 w-4" />
-                  </div>
-                  <div className="flex-1">
-                    <div className="text-sm font-medium">{a.t}</div>
-                    <div className="text-xs text-muted-foreground">{a.d}</div>
-                  </div>
-                </a>
-              </Reveal>
-            ))}
-            <Reveal delay={300} className="rounded-3xl lime-chip p-6 mt-4">
-              <div className="text-mono text-[11px]">PRESS INQUIRIES</div>
-              <a href="mailto:press@goom.et" className="mt-2 block text-display text-2xl">press@goom.et</a>
+            <Reveal delay={100} className="mt-6 block">
+              <ul className="divide-y divide-border rounded-[6px] border border-border">
+                {assets.map((a) => (
+                  <li key={a.t}>
+                    <a href="#" className="group flex items-center gap-4 p-5 transition-colors hover:bg-surface">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[4px] border border-border transition-colors group-hover:border-transparent group-hover:bg-[var(--blue)] group-hover:text-white">
+                        <Download className="h-4 w-4" />
+                      </span>
+                      <span className="flex-1">
+                        <span className="block text-sm font-medium">{a.t}</span>
+                        <span className="block text-xs text-muted-foreground">{a.d}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+
+            <Reveal delay={200} className="mt-4 block">
+              <div className="relative grid min-h-[220px] place-items-center overflow-hidden rounded-[6px] p-5">
+                <Mosaic cols={18} rows={10} seed={71} glow={[0.5, 0.5]} />
+                <div className="float-card relative w-full max-w-xs p-5">
+                  <p className="flex items-center gap-2 label-caps text-[10px] text-neutral-500">
+                    <Mail className="h-3.5 w-3.5" /> Press inquiries
+                  </p>
+                  <a
+                    href="mailto:press@goom.et"
+                    className="mt-3 block text-display text-2xl text-[#0b0d12] transition-colors hover:text-[#4361ff]"
+                  >
+                    press@goom.et
+                  </a>
+                </div>
+              </div>
             </Reveal>
           </div>
         </div>

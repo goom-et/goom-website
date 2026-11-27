@@ -1,5 +1,8 @@
 import { createFileRoute, Link, Outlet, useLocation } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { Eyebrow } from "../components/site/Eyebrow";
+import { Mosaic } from "../components/site/Mosaic";
+import { Btn } from "../components/site/Btn";
+import { CONTAINER } from "../components/site/layout";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -24,63 +27,64 @@ function AboutLayout() {
   const location = useLocation();
   return (
     <>
-      {/* ── Hero ───────────────────────────────────────────────────────── */}
-      <section className="relative pt-24 sm:pt-36 pb-0 overflow-hidden">
-        <div className="absolute inset-0 grain-bg opacity-20 pointer-events-none" />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-          {/* Top meta row */}
-          <div className="flex items-center gap-4 text-mono text-[11px] text-muted-foreground">
-            <span>ABOUT · GOOM</span>
-            <span className="h-px w-6 bg-border" />
-            <span>EST. 2025 · ADDIS ABABA</span>
+      {/* ── Hero: tag, serif title, lead, then a strip of the mosaic ───── */}
+      <section className="border-b border-border">
+        <div className={`${CONTAINER} pb-12 pt-14 sm:pb-16 sm:pt-20`}>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 animate-rise">
+            <Eyebrow>About · Goom</Eyebrow>
+            <span className="h-px w-6 bg-border" aria-hidden="true" />
+            <span className="label-caps text-[10.5px] text-muted-foreground">Est. 2025 · Addis Ababa</span>
           </div>
 
-          {/* Split headline layout */}
-          <div className="mt-8 grid lg:grid-cols-[1fr_0.55fr] gap-8 lg:gap-16 items-end pb-12 sm:pb-16">
-            <h1 className="text-display text-4xl sm:text-5xl lg:text-6xl leading-[0.97]">
-              Four engineers.<br />
-              <span className="italic">One standard.</span><br />
+          <div className="mt-6 grid items-end gap-8 lg:grid-cols-[1fr_0.55fr] lg:gap-16">
+            <h1
+              className="text-display text-4xl sm:text-5xl lg:text-[4rem] animate-rise"
+              style={{ animationDelay: "80ms" }}
+            >
+              Four engineers.
+              <br />
+              <span className="italic">One standard.</span>
+              <br />
               Built to last.
             </h1>
-            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-sm">
-              A small engineering studio, founded in 2025. We take on the hard problems and stay until the systems run quietly — then hand them over for good.
+            <p
+              className="max-w-sm text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg animate-rise"
+              style={{ animationDelay: "160ms" }}
+            >
+              A small engineering studio, founded in 2025. We take on the hard problems and stay until the systems run
+              quietly — then hand them over for good.
             </p>
           </div>
         </div>
+        <div className="relative h-14 overflow-hidden border-t border-border sm:h-20">
+          <Mosaic cols={80} rows={4} seed={409} glow={[0.82, 0.5]} />
+        </div>
       </section>
 
-      {/* ── Tab bar ────────────────────────────────────────────────────── */}
-      <section className="sticky top-[60px] sm:top-[72px] z-30 backdrop-blur-xl bg-background/80 border-y hairline">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <nav className="flex items-center gap-0.5 overflow-x-auto no-scrollbar">
+      {/* ── Tab strip: square bordered tabs, sticky under the nav ──────── */}
+      <section className="sticky top-16 z-30 border-b border-border bg-background/90 backdrop-blur-xl">
+        <div className={`${CONTAINER} flex items-center`}>
+          <nav className="no-scrollbar flex items-stretch overflow-x-auto border-l border-border" aria-label="About sections">
             {tabs.map((t) => {
-              const active =
-                location.pathname === t.to ||
-                (t.to === "/about" && location.pathname === "/about/");
+              const active = location.pathname === t.to || (t.to === "/about" && location.pathname === "/about/");
               return (
                 <Link
                   key={t.to}
                   to={t.to}
-                  className={`relative shrink-0 px-4 py-3.5 text-[13px] transition-colors ${
-                    active
-                      ? "text-foreground font-medium"
-                      : "text-muted-foreground hover:text-foreground"
+                  aria-current={active ? "page" : undefined}
+                  className={`relative shrink-0 border-r border-border px-4 py-3.5 label-caps transition-colors sm:px-6 ${
+                    active ? "bg-surface text-foreground" : "text-muted-foreground hover:bg-surface/60 hover:text-foreground"
                   }`}
                 >
                   {t.label}
-                  {active && (
-                    <span className="absolute left-3 right-3 -bottom-px h-[2px] bg-foreground rounded-full" />
-                  )}
+                  {active && <span className="absolute inset-x-0 -bottom-px h-[2px] bg-[var(--blue)]" />}
                 </Link>
               );
             })}
-            <Link
-              to="/contact"
-              className="ml-auto hidden sm:inline-flex items-center gap-1.5 my-2 rounded-full bg-foreground text-background px-4 py-1.5 text-xs font-medium hover:opacity-90 transition-opacity"
-            >
-              Work with us <ArrowUpRight className="h-3 w-3" />
-            </Link>
           </nav>
+          <Btn to="/contact" className="ml-auto hidden h-8 px-3 sm:inline-flex">
+            Work with us
+          </Btn>
         </div>
       </section>
 

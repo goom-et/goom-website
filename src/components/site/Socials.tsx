@@ -27,8 +27,8 @@ export function SocialRow({
   const icon = size === "md" ? "h-4 w-4" : "h-3.5 w-3.5";
   const surface =
     tone === "dark"
-      ? "bg-background/10 text-background hover:bg-[var(--lime)] hover:text-[var(--ink)]"
-      : "hairline text-muted-foreground hover:bg-foreground hover:text-background hover:border-transparent";
+      ? "bg-white/10 text-white hover:bg-[var(--blue)] hover:text-white"
+      : "border border-border text-muted-foreground hover:bg-foreground hover:text-background hover:border-transparent";
 
   return (
     <div className="flex items-center gap-2">
@@ -43,7 +43,7 @@ export function SocialRow({
             target="_blank"
             rel="noreferrer"
             aria-label={label}
-            className={`grid place-items-center rounded-full ${dim} ${surface} transition-all duration-300 hover:-translate-y-0.5`}
+            className={`grid place-items-center rounded-[4px] ${dim} ${surface} transition-all duration-300 hover:-translate-y-0.5`}
           >
             <Icon className={icon} />
           </a>

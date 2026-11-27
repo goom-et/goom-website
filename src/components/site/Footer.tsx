@@ -1,21 +1,23 @@
 import { Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
 import { SocialRow } from "./Socials";
 import { FullLogo } from "./Brand";
+import { goomVerify } from "@/lib/products";
+import { CONTAINER } from "./layout";
 
 export function Footer() {
   return (
-    <footer className="border-t hairline bg-foreground text-background relative overflow-hidden">
-      <span className="pointer-events-none absolute -top-40 -right-40 h-[420px] w-[420px] rounded-full bg-[var(--lime)] opacity-10 blur-3xl" />
+    <footer className="relative overflow-hidden border-t border-border bg-[#0a0a0b] text-white">
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-20">
-        <div className="grid lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr] gap-10">
-          <div>
+      <div className={`${CONTAINER} relative py-16 sm:py-20`}>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr] gap-10">
+          <div className="col-span-2 sm:col-span-3 lg:col-span-1">
             <Link to="/" className="inline-block">
-              <FullLogo tone="invert" className="h-7 w-auto" />
+              <FullLogo tone="white" className="h-7 w-auto" />
             </Link>
 
-            <p className="mt-5 text-sm text-background/60 max-w-sm leading-relaxed">
-              A small software engineering studio. We take on the hard parts and stay until they run quietly.
+            <p className="mt-5 text-sm text-white/60 max-w-sm leading-relaxed">
+              A small software engineering studio and product company in Addis Ababa. We take on the hard parts and stay until they run quietly.
             </p>
             <div className="mt-6">
               <SocialRow
@@ -32,6 +34,14 @@ export function Footer() {
           </div>
 
           <FooterCol
+            title="Products"
+            links={[
+              { label: "Overview", to: "/products" },
+              { label: goomVerify.name, href: goomVerify.links.site },
+              { label: "Goom Verify support", href: goomVerify.links.support },
+            ]}
+          />
+          <FooterCol
             title="Studio"
             links={[
               { label: "Services", to: "/services" },
@@ -44,6 +54,7 @@ export function Footer() {
             links={[
               { label: "Team", to: "/team" },
               { label: "Careers", to: "/careers" },
+              { label: "Contact", to: "/contact" },
             ]}
           />
 
@@ -56,17 +67,11 @@ export function Footer() {
               { label: "Manifesto", to: "/about/manifesto" },
             ]}
           />
-          <FooterCol
-            title="Get in touch"
-            links={[
-              { label: "Contact", to: "/contact" },
-            ]}
-          />
         </div>
 
-        <div className="mt-16 pt-8 border-t border-background/10 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between text-mono text-[11px] text-background/50">
+        <div className="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between label-caps text-[10.5px] text-white/45">
           <div>© {new Date().getFullYear()} Goom. All rights reserved.</div>
-          <div>SOFTWARE ENGINEERING STUDIO · REMOTE-FIRST</div>
+          <div>ENGINEERING STUDIO & PRODUCT COMPANY · ADDIS ABABA</div>
 
         </div>
       </div>
@@ -74,20 +79,30 @@ export function Footer() {
   );
 }
 
-function FooterCol({ title, links }: { title: string; links: { label: string; to: string }[] }) {
+type FooterLink = { label: string; to?: string; href?: string };
+
+function FooterCol({ title, links }: { title: string; links: FooterLink[] }) {
+  const cls =
+    "group text-sm text-white/75 hover:text-white transition-colors inline-flex items-center gap-1.5";
+  const dash = <span className="h-px w-0 bg-[var(--blue)] transition-all duration-300 group-hover:w-3" />;
   return (
     <div>
-      <div className="text-mono text-[11px] text-background/50">{title.toUpperCase()}</div>
+      <div className="label-caps text-[10.5px] text-white/45">{title}</div>
       <ul className="mt-5 space-y-3">
         {links.map((l) => (
-          <li key={l.to + l.label}>
-            <Link
-              to={l.to}
-              className="group text-sm text-background/80 hover:text-background transition-colors inline-flex items-center gap-1.5"
-            >
-              <span className="h-px w-0 bg-[var(--lime)] transition-all duration-300 group-hover:w-3" />
-              {l.label}
-            </Link>
+          <li key={(l.to ?? l.href) + l.label}>
+            {l.to ? (
+              <Link to={l.to} className={cls}>
+                {dash}
+                {l.label}
+              </Link>
+            ) : (
+              <a href={l.href} target="_blank" rel="noopener noreferrer" className={cls}>
+                {dash}
+                {l.label}
+                <ArrowUpRight className="h-3 w-3 opacity-50" />
+              </a>
+            )}
           </li>
         ))}
       </ul>

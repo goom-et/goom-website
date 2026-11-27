@@ -1,12 +1,17 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { Briefcase, Globe, Shuffle } from "lucide-react";
 import { PageHero } from "../components/site/SectionHeader";
+import { CONTAINER } from "../components/site/layout";
+import { Eyebrow } from "../components/site/Eyebrow";
+import { Btn } from "../components/site/Btn";
+import { IsoIcon } from "../components/site/IsoIcon";
 import { Reveal } from "../components/site/Reveal";
 import { SocialRow, type Social } from "../components/site/Socials";
 import { ClosingCTA } from "../components/site/ClosingCTA";
 import { supabase } from "../lib/supabase";
 import { Skeleton } from "../components/ui/skeleton";
+import { cn } from "@/lib/utils";
 import betheImg from "../assets/team-bethe.jpg";
 import bisratBImg from "../assets/team-bisrat-b.jpg";
 import bisratGImg from "../assets/team-bisrat-g.jpg";
@@ -177,39 +182,40 @@ function Team() {
         description="A small, opinionated team of senior builders. Every one of us ships."
       />
 
-      <section className="pb-32">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+      <section className="pb-20 sm:pb-28">
+        <div className={CONTAINER}>
           {loading ? (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-              {Array.from({ length: 4 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="rounded-[22px] overflow-hidden bg-background hairline"
-                >
-                  {/* Photo area */}
-                  <div className="m-2.5 mb-0 rounded-[16px] overflow-hidden">
-                    <Skeleton className="aspect-[3/4] w-full rounded-[16px]" />
-                  </div>
-                  {/* Footer strip */}
-                  <div className="p-4 pt-3 flex items-center justify-between gap-3">
-                    <div className="space-y-1.5 flex-1">
-                      <Skeleton className="h-2.5 w-10 rounded-full" />
-                      <Skeleton className="h-3.5 w-2/3 rounded-full" />
+            <>
+              <div className="mb-8 flex flex-wrap items-center gap-2">
+                <Skeleton className="h-9 w-40 rounded-[3px]" />
+                <Skeleton className="h-9 w-24 rounded-[3px]" />
+              </div>
+              <div className="grid border-l border-t border-border sm:grid-cols-2 lg:grid-cols-4">
+                {Array.from({ length: 4 }).map((_, i) => (
+                  <div key={i} className="border-b border-r border-border p-3 sm:p-4">
+                    <Skeleton className="aspect-[4/5] w-full rounded-[4px]" />
+                    <div className="space-y-2 px-1 pt-4">
+                      <Skeleton className="h-2.5 w-24 rounded-[2px]" />
+                      <Skeleton className="h-5 w-2/3 rounded-[3px]" />
+                      <Skeleton className="h-3 w-1/2 rounded-[2px]" />
                     </div>
-                    <div className="flex gap-1.5">
-                      <Skeleton className="h-6 w-6 rounded-full" />
-                      <Skeleton className="h-6 w-6 rounded-full" />
+                    <div className="mt-5 flex items-center justify-between border-t border-border px-1 pt-3">
+                      <Skeleton className="h-3 w-1/3 rounded-[2px]" />
+                      <div className="flex gap-1.5">
+                        <Skeleton className="h-8 w-8 rounded-full" />
+                        <Skeleton className="h-8 w-8 rounded-full" />
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            </>
           ) : (
             <>
-              <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
+              <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-mono text-[11px] text-muted-foreground mr-2">
-                    FILTER · {String(filtered.length).padStart(2, "0")} / {String(teamMembers.length).padStart(2, "0")}
+                  <span className="mr-2 label-caps text-[10.5px] text-muted-foreground">
+                    Filter · {String(filtered.length).padStart(2, "0")} / {String(teamMembers.length).padStart(2, "0")}
                   </span>
                   {disciplines.map((d) => {
                     const active = filter === d;
@@ -217,39 +223,37 @@ function Team() {
                       <button
                         key={d}
                         onClick={() => setFilter(d)}
-                        className={`rounded-full px-4 py-1.5 text-sm transition-all duration-300 ${active
-                          ? "bg-foreground text-background hairline border-transparent"
-                          : "hairline bg-background text-muted-foreground hover:text-foreground hover:-translate-y-0.5"
-                          }`}
+                        className={cn(
+                          "h-9 rounded-[3px] border px-3.5 text-[13px] transition-colors duration-200",
+                          active
+                            ? "border-foreground bg-foreground text-background"
+                            : "border-border bg-background text-muted-foreground hover:border-foreground/30 hover:text-foreground",
+                        )}
                       >
                         {d}
                       </button>
                     );
                   })}
                 </div>
-                <div className="hidden sm:flex items-center gap-2 text-mono text-[10px] text-muted-foreground">
+                <div className="hidden items-center gap-2 label-caps text-[10px] text-muted-foreground sm:flex">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse-dot" />
-                  ROSTER · LIVE · v2026.06
+                  Roster · live · v2026.06
                 </div>
               </div>
 
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              <div className="grid border-l border-t border-border sm:grid-cols-2 lg:grid-cols-4">
                 {filtered.map((m, i) => (
-                  <Reveal key={m.id || m.name} delay={i * 70}>
+                  <Reveal key={m.id || m.name} delay={i * 70} className="h-full border-b border-r border-border">
                     <TeamCard member={m} index={i} />
                   </Reveal>
                 ))}
               </div>
-
-              {filter === "All" && (
-                <Reveal delay={filtered.length * 70} className="mt-4">
-                  <JoinCard />
-                </Reveal>
-              )}
             </>
           )}
         </div>
       </section>
+
+      {!loading && filter === "All" && <JoinBand />}
       <ClosingCTA />
     </>
   );
@@ -258,89 +262,74 @@ function Team() {
 function TeamCard({ member, index }: { member: Member; index: number }) {
   const idx = String(index + 1).padStart(2, "0");
   return (
-    <article className="group relative rounded-[22px] overflow-hidden bg-background hairline transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(0,0,0,0.3)]">
-      {/* Corner registration marks — editorial dossier feel */}
-      <CornerMark className="top-2.5 left-2.5" />
-      <CornerMark className="top-2.5 right-2.5 rotate-90" />
-      <CornerMark className="bottom-2.5 left-2.5 -rotate-90" />
-      <CornerMark className="bottom-2.5 right-2.5 rotate-180" />
-
+    <article className="group relative flex h-full flex-col p-3 sm:p-4">
       {/* Photo plate */}
-      <div className="relative m-2.5 mb-0 rounded-[16px] overflow-hidden aspect-[3/4] bg-surface">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[4px] bg-surface">
         <img
           src={member.img}
           alt={`${member.name} — ${member.role} at Goom`}
           loading="lazy"
           width={768}
           height={960}
-          className="absolute inset-0 h-full w-full object-cover transition-all duration-[1600ms] ease-out group-hover:scale-[1.07] [filter:grayscale(0.55)_contrast(1.02)] group-hover:[filter:grayscale(0)_contrast(1.05)]"
+          className="absolute inset-0 h-full w-full object-cover transition-all duration-[1600ms] ease-out group-hover:scale-[1.05] [filter:grayscale(0.55)_contrast(1.02)] group-hover:[filter:grayscale(0)_contrast(1.05)]"
         />
 
         {/* Top meta strip */}
-        <div className="absolute top-0 inset-x-0 p-3 flex items-start justify-between text-mono text-[9px] text-background mix-blend-difference">
-          <div className="flex flex-col gap-1">
-            <span className="opacity-90">GOOM / TEAM</span>
-            <span className="opacity-60">FILE №{idx}</span>
-          </div>
-          <span className="rounded-full bg-background/15 backdrop-blur-md px-2.5 py-1 text-background mix-blend-normal hairline border-background/20">
-            {member.discipline.toUpperCase()}
+        <div className="absolute inset-x-0 top-0 flex items-start justify-between bg-gradient-to-b from-black/45 to-transparent p-3 pb-8">
+          <span className="label-caps text-[9.5px] text-white/90">File №{idx}</span>
+          <span className="rounded-[3px] bg-white/90 px-2 py-1 label-caps text-[9.5px] text-[#0b0d12] backdrop-blur">
+            {member.discipline}
           </span>
         </div>
 
-        {/* Giant numeral watermark — desktop only, can crowd mobile */}
-        <span
-          aria-hidden
-          className="hidden sm:block pointer-events-none absolute -bottom-4 -right-1 text-display text-[120px] leading-none text-background/10 select-none transition-all duration-700 group-hover:text-background/20 group-hover:-translate-y-1"
-        >
-          {idx}
-        </span>
-
-        {/* Bottom gradient + name plate */}
-        <div className="absolute inset-x-0 bottom-0 p-4 pt-16 bg-gradient-to-t from-foreground/95 via-foreground/55 to-transparent text-background">
-          <div className="flex items-center gap-2 text-mono text-[9px] text-background/70">
-            <span className="h-1 w-1 rounded-full lime-chip" />
-            NOW SHIPPING · {member.shipping.toUpperCase()}
-          </div>
-          <h4 className="mt-1.5 text-display text-[22px] sm:text-[25px] leading-[0.95] tracking-tight">{member.name}</h4>
-          <div className="mt-0.5 text-xs text-background/80">{member.role}</div>
-        </div>
-
         {/* Bio reveal overlay — hover on desktop, hidden on mobile (bio rendered below instead) */}
-        <div className="hidden sm:flex absolute inset-0 bg-foreground/92 text-background p-5 flex-col opacity-0 translate-y-3 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0">
-          <div className="text-mono text-[9px] text-background/60 flex items-center justify-between">
-            <span>DOSSIER · №{idx}</span>
-            <span>{member.tenure.toUpperCase()}</span>
+        <div className="absolute inset-0 hidden translate-y-3 flex-col bg-[#0a0a0b]/92 p-5 text-white opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 sm:flex">
+          <div className="flex items-center justify-between label-caps text-[9.5px] text-white/55">
+            <span>Dossier · №{idx}</span>
+            <span>{member.tenure}</span>
           </div>
-          <h5 className="mt-3 text-display text-2xl leading-tight">{member.name}</h5>
-          <div className="mt-0.5 text-xs text-background/70">{member.role} — {member.focus}</div>
-          <p className="mt-4 text-[13px] leading-relaxed text-background/85">{member.bio}</p>
-          <div className="mt-auto pt-4 grid grid-cols-2 gap-3 border-t border-background/15">
+          <h4 className="mt-3 text-display text-2xl leading-tight">{member.name}</h4>
+          <div className="mt-0.5 text-xs text-white/65">
+            {member.role} — {member.focus}
+          </div>
+          <p className="mt-4 text-[13px] leading-relaxed text-white/85">{member.bio}</p>
+          <div className="mt-auto grid grid-cols-2 gap-3 border-t border-white/15 pt-4">
             <Meta k="Based in" v={member.location} />
             <Meta k="Focus" v={member.focus} />
           </div>
-          <div className="mt-3 text-mono text-[9px] text-background/50">{member.signal.toUpperCase()}</div>
+          <div className="mt-3 label-caps text-[9.5px] text-white/45">{member.signal}</div>
         </div>
       </div>
 
-      {/* Mobile-only bio strip below photo — no hover on touch */}
-      <div className="sm:hidden px-5 pt-4">
-        <p className="text-[13px] leading-relaxed text-muted-foreground">{member.bio}</p>
-        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-mono text-[10px] text-muted-foreground">
-          <span>{member.location.toUpperCase()}</span>
-          <span className="opacity-40">·</span>
-          <span>{member.tenure.toUpperCase()}</span>
+      {/* Name plate */}
+      <div className="flex flex-1 flex-col px-1 pt-4">
+        <div className="flex items-center gap-2 label-caps text-[9.5px] text-muted-foreground">
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--blue)]" />
+          <span className="truncate">Now shipping · {member.shipping}</span>
         </div>
-      </div>
+        <h3 className="mt-2 text-display text-2xl leading-tight">{member.name}</h3>
+        <p className="mt-0.5 text-sm text-muted-foreground">{member.role}</p>
 
-
-      {/* Footer strip — always visible */}
-      <div className="p-4 pt-3 flex items-center justify-between gap-3">
-        <div className="min-w-0">
-          <div className="text-mono text-[9px] text-muted-foreground">FOCUS</div>
-          <div className="mt-0.5 text-xs font-medium truncate">{member.focus}</div>
+        {/* Mobile-only bio — no hover on touch */}
+        <div className="sm:hidden">
+          <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">{member.bio}</p>
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 label-caps text-[10px] text-muted-foreground">
+            <span>{member.location}</span>
+            <span className="opacity-40">·</span>
+            <span>{member.tenure}</span>
+          </div>
         </div>
-        <div className="shrink-0">
-          <SocialRow links={member.social} />
+
+        <div className="mt-auto pt-4">
+          <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
+            <div className="min-w-0">
+              <div className="label-caps text-[9.5px] text-muted-foreground">Focus</div>
+              <div className="mt-0.5 truncate text-xs font-medium">{member.focus}</div>
+            </div>
+            <div className="shrink-0">
+              <SocialRow links={member.social} />
+            </div>
+          </div>
         </div>
       </div>
     </article>
@@ -350,78 +339,57 @@ function TeamCard({ member, index }: { member: Member; index: number }) {
 function Meta({ k, v }: { k: string; v: string }) {
   return (
     <div>
-      <div className="text-mono text-[10px] text-background/50">{k.toUpperCase()}</div>
+      <div className="label-caps text-[9.5px] text-white/50">{k}</div>
       <div className="mt-1 text-sm">{v}</div>
     </div>
   );
 }
 
-function CornerMark({ className = "" }: { className?: string }) {
+/** Full-width black band inviting people to the careers page. */
+function JoinBand() {
+  const stats = [
+    { icon: Globe, v: "Remote", k: "Work from anywhere" },
+    { icon: Shuffle, v: "Hybrid", k: "Flexible schedule" },
+    { icon: Briefcase, v: "Full-time", k: "Dedicated roles" },
+  ];
   return (
-    <svg
-      aria-hidden
-      className={`absolute h-3 w-3 text-foreground/30 z-10 ${className}`}
-      viewBox="0 0 12 12"
-      fill="none"
-    >
-      <path d="M0 0H5M0 0V5" stroke="currentColor" strokeWidth="1" />
-    </svg>
-  );
-}
-
-function JoinCard() {
-  return (
-    <article className="relative rounded-[22px] hairline bg-foreground text-background overflow-hidden group">
-      {/* Lime glow blob */}
-      <span className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-[var(--lime)] opacity-20 blur-3xl animate-float group-hover:opacity-40 transition-opacity duration-700" />
-      <span className="pointer-events-none absolute -top-16 left-1/3 h-48 w-48 rounded-full bg-[var(--lime)] opacity-10 blur-3xl" />
-
-      <div className="relative flex flex-col sm:flex-row items-center justify-between gap-8 p-7 sm:p-10">
-
-        {/* Left — headline */}
-        <div className="shrink-0">
-          <div className="text-mono text-[10px] text-background/50 flex items-center gap-2 mb-3">
-            <span className="h-1.5 w-1.5 rounded-full lime-chip animate-pulse-dot" />
-            OPEN ROLES · 2026
+    <section className="bg-[#0a0a0b] py-20 text-white sm:py-24 dark:border-y dark:border-white/10 dark:bg-black">
+      <div className={CONTAINER}>
+        <Reveal>
+          <div className="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
+            <div>
+              <Eyebrow tone="light">Open roles · 2026</Eyebrow>
+              <h2 className="mt-5 text-display text-4xl sm:text-5xl">
+                Join the <span className="italic">roster.</span>
+              </h2>
+              <p className="mt-4 max-w-md text-pretty leading-relaxed text-white/65">
+                We're always looking for senior engineers who'd rather ship than meet. No bureaucracy. Real ownership.
+              </p>
+            </div>
+            <Btn to="/careers" variant="light" lead className="self-start lg:self-end">
+              See open positions
+            </Btn>
           </div>
-          <div className="text-display text-[40px] sm:text-[52px] leading-[0.9]">
-            Join the
-            <br />
-            <span className="italic">roster.</span>
-          </div>
-        </div>
-
-        {/* Center divider + stats */}
-        <div className="hidden sm:flex items-center gap-10 shrink-0 border-x border-background/10 px-10">
-          <div className="text-center">
-            <div className="text-display text-4xl">Remote</div>
-            <div className="mt-1 text-mono text-[9px] text-background/50 uppercase tracking-widest">Work from anywhere</div>
-          </div>
-          <div className="text-center">
-            <div className="text-display text-4xl">Hybrid</div>
-            <div className="mt-1 text-mono text-[9px] text-background/50 uppercase tracking-widest">Flexible schedule</div>
-          </div>
-          <div className="text-center">
-            <div className="text-display text-4xl">Full-time</div>
-            <div className="mt-1 text-mono text-[9px] text-background/50 uppercase tracking-widest">Dedicated roles</div>
-          </div>
-        </div>
-
-        {/* Right — body + CTA */}
-        <div className="flex flex-col gap-5 max-w-xs">
-          <p className="text-sm text-background/65 leading-relaxed">
-            We're always looking for senior engineers who'd rather ship than meet. No bureaucracy. Real ownership.
-          </p>
-          <Link
-            to="/careers"
-            className="self-start inline-flex items-center gap-2 rounded-full bg-background text-foreground px-6 py-3 text-sm font-medium hover:gap-3 transition-all duration-300"
-          >
-            See open positions <ArrowRight className="h-4 w-4" />
-          </Link>
+        </Reveal>
+        <div className="mt-12 grid border border-white/10 sm:grid-cols-3">
+          {stats.map((s, i) => (
+            <Reveal key={s.v} delay={i * 80} className="h-full">
+              <div
+                className={cn(
+                  "flex h-full items-center gap-4 p-5 sm:p-7",
+                  i > 0 && "border-t border-white/10 sm:border-l sm:border-t-0",
+                )}
+              >
+                <IsoIcon icon={s.icon} />
+                <div>
+                  <p className="text-display text-3xl">{s.v}</p>
+                  <p className="mt-1 label-caps text-[10px] text-white/50">{s.k}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </div>
-
-      <ArrowUpRight className="absolute top-6 right-6 h-4 w-4 opacity-30 group-hover:opacity-80 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
-    </article>
+    </section>
   );
 }

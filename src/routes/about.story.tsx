@@ -1,6 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ClosingCTA } from "../components/site/ClosingCTA";
 import { Reveal } from "../components/site/Reveal";
+import { Eyebrow } from "../components/site/Eyebrow";
+import { CONTAINER } from "../components/site/layout";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/about/story")({
   head: () => ({
@@ -31,7 +34,7 @@ const chapters = [
   {
     y: "Now",
     t: "Building deeper",
-    body: "Active client engagements across regions. SaaS products in development internally — not yet launched, but close. Engineering that compounds with every engagement.",
+    body: "Active client engagements across regions. Our first product, Goom Verify, is out: payment verification for Ethiopian businesses. More in development. Engineering that compounds with every engagement.",
   },
 ];
 
@@ -39,23 +42,49 @@ function Story() {
   return (
     <>
       <section className="py-16 sm:py-24">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6">
-        <div className="relative pl-8 sm:pl-12">
-          <div className="absolute left-2 sm:left-4 top-2 bottom-2 w-px bg-border" />
-          {chapters.map((c, i) => (
-            <Reveal key={c.y + c.t} delay={i * 80} className="relative pb-12 last:pb-0">
-              <span className="absolute -left-[26px] sm:-left-[34px] top-2 grid place-items-center">
-                <span className="h-3 w-3 rounded-full bg-foreground" />
-                <span className="absolute h-3 w-3 rounded-full bg-foreground/40 animate-ping-soft" />
-              </span>
-              <div className="text-mono text-[11px] text-muted-foreground">{c.y}</div>
-              <h3 className="mt-2 text-display text-3xl sm:text-4xl">{c.t}</h3>
-              <p className="mt-3 text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl">{c.body}</p>
-            </Reveal>
-          ))}
+        <div className={CONTAINER}>
+          <Reveal>
+            <Eyebrow>Story</Eyebrow>
+          </Reveal>
+
+          {/* Chapters: year column | chapter, in bordered rows */}
+          <ol className="mt-10 border-t border-border">
+            {chapters.map((c, i) => {
+              const now = c.y === "Now";
+              return (
+                <Reveal
+                  as="li"
+                  key={c.y + c.t}
+                  delay={i * 80}
+                  className="group relative grid gap-4 border-b border-border py-10 sm:grid-cols-[220px_1fr] sm:gap-10 sm:py-14 lg:grid-cols-[280px_1fr]"
+                >
+                  <div className="flex items-start gap-3">
+                    <span className="relative mt-3 grid h-2.5 w-2.5 place-items-center" aria-hidden="true">
+                      <span className={cn("h-2.5 w-2.5", now ? "bg-[var(--blue)]" : "bg-foreground")} />
+                      {now && <span className="absolute h-2.5 w-2.5 bg-[var(--blue)]/50 animate-ping-soft" />}
+                    </span>
+                    <span
+                      className={cn(
+                        "text-display text-4xl sm:text-5xl",
+                        now ? "text-[var(--blue)]" : "text-foreground/25 transition-colors group-hover:text-foreground/50",
+                      )}
+                    >
+                      {c.y}
+                    </span>
+                  </div>
+                  <div>
+                    <p className="label-caps text-[10px] text-muted-foreground">Chapter {String(i + 1).padStart(2, "0")}</p>
+                    <h3 className="mt-3 text-display text-3xl sm:text-4xl">{c.t}</h3>
+                    <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+                      {c.body}
+                    </p>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </ol>
         </div>
-      </div>
-    </section>
+      </section>
       <ClosingCTA />
     </>
   );
