@@ -1,6 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  ArrowUpRight,
+  ArrowRight,
   Code2,
   Layers,
   Cpu,
@@ -125,7 +125,10 @@ function Services() {
         <div className="grid gap-px overflow-hidden rounded-[6px] border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s, i) => (
             <Reveal key={s.title} delay={(i % 3) * 70} className="h-full bg-background">
-              <div className="group flex h-full min-h-[260px] flex-col p-7 transition-colors duration-300 hover:bg-surface sm:p-8">
+              <Link
+                to="/contact"
+                className="group flex h-full min-h-[260px] flex-col p-7 transition-colors duration-300 hover:bg-surface sm:p-8"
+              >
                 <div className="grid h-10 w-10 place-items-center rounded-[4px] border border-border transition-colors group-hover:border-transparent group-hover:bg-[var(--blue)] group-hover:text-white">
                   {s.icon}
                 </div>
@@ -134,9 +137,9 @@ function Services() {
                   {s.desc}
                 </p>
                 <div className="mt-6 inline-flex items-center gap-1.5 label-caps text-muted-foreground transition-colors group-hover:text-foreground">
-                  Learn more <ArrowUpRight className="h-3 w-3" />
+                  Start a project <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
                 </div>
-              </div>
+              </Link>
             </Reveal>
           ))}
         </div>

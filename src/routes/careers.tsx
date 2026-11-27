@@ -137,6 +137,7 @@ function Careers() {
                       </span>
                     </button>
                     <div
+                      inert={!open}
                       className={cn(
                         "grid transition-all duration-500 ease-out",
                         open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",

@@ -174,7 +174,7 @@ function StackRow() {
             <img
               src={`https://cdn.simpleicons.org/${t.slug}`}
               alt=""
-              className="h-5 w-5 dark:invert"
+              className="h-5 w-5 dark:brightness-0 dark:invert"
               loading="lazy"
             />
             <span className="text-[15px] font-semibold tracking-tight">{t.name}</span>

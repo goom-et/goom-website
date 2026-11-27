@@ -81,6 +81,15 @@ export function Nav() {
   // Close the mobile menu on route change.
   useEffect(() => router.subscribe("onBeforeLoad", () => setOpen(false)), [router]);
 
+  // The menu only exists below lg: close it if the window grows past that,
+  // so the scroll lock below can't outlive the hidden panel.
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => mq.matches && setOpen(false);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
   // Lock body scroll while the mobile menu is open.
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -156,6 +165,7 @@ export function Nav() {
 
         {/* ── Mobile panel ─────────────────────────────────────────────── */}
         <div
+          inert={!open}
           className={`absolute inset-x-0 top-full border-b border-border bg-background transition-all duration-300 lg:hidden ${
             open ? "pointer-events-auto opacity-100" : "pointer-events-none -translate-y-1 opacity-0"
           }`}

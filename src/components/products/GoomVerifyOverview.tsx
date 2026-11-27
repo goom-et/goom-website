@@ -70,7 +70,7 @@ export function GoomVerifyOverview({ secondary }: { secondary?: { label: string;
         <Mosaic cols={22} rows={20} seed={23} glow={[0.5, 0.5]} />
         <div className="absolute inset-0 grid place-items-center">
           <span className="grid h-20 w-20 place-items-center rounded-[10px] bg-white shadow-[0_24px_60px_-20px_rgba(10,25,120,0.6)] transition-transform duration-500 group-hover:scale-105">
-            <GoomVerifyMark className="h-11" />
+            <GoomVerifyMark onWhite className="h-11" />
           </span>
         </div>
         <div className="absolute left-[6%] top-[8%] animate-bob">

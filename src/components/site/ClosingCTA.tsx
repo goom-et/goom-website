@@ -33,7 +33,7 @@ export function ClosingCTA() {
                 Start a project
               </Btn>
               <Btn href={`mailto:${brandConfig.contact.email}`} variant="outline" icon={<Mail className="h-3.5 w-3.5" />}>
-                {brandConfig.contact.email}
+                <span className="normal-case tracking-normal">{brandConfig.contact.email}</span>
               </Btn>
             </div>
           </div>

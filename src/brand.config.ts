@@ -14,7 +14,9 @@
  * 
  * Look at the top of `src/styles.css` to change the `--font-display` 
  * and `--font-sans` variables. Look inside the `:root` block to change 
- * core colors like `--background`, `--foreground`, and `--lime`.
+ * core colors like `--background`, `--foreground`, the `--blue` accent and
+ * the Goom Verify product colour `--verify`. (`--lime` is a legacy alias of
+ * `--blue` kept for older class names.)
  */
 
 export const brandConfig = {
