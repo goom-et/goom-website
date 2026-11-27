@@ -1,6 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+
+// useLayoutEffect on the client (measure before paint), useEffect on the server.
+const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+/** Smallest gap kept between the dropdown and the window edge. */
+const EDGE_GAP = 16;
 
 export type MegaItem = {
   to: string;
@@ -34,7 +40,29 @@ export function MegaMenu({
 }) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement | null>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Sideways nudge (px) that keeps the panel inside the window. The panel is
+  // centred under its label, which pushes it off-screen for labels near an edge.
+  const [shift, setShift] = useState(0);
+
+  useIsoLayoutEffect(() => {
+    if (!open) return;
+    const place = () => {
+      const wrap = wrapRef.current;
+      const panel = panelRef.current;
+      if (!wrap || !panel) return;
+      const viewport = document.documentElement.clientWidth;
+      const width = panel.offsetWidth;
+      const rect = wrap.getBoundingClientRect();
+      const centred = rect.left + rect.width / 2 - width / 2;
+      const clamped = Math.min(Math.max(centred, EDGE_GAP), viewport - width - EDGE_GAP);
+      setShift(Math.round(clamped - centred));
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [open]);
 
   useEffect(() => {
     function onDocClick(e: MouseEvent) {
@@ -80,11 +108,13 @@ export function MegaMenu({
       </Link>
 
       <div
-        className={`absolute left-1/2 top-full -translate-x-1/2 pt-3 ${
+        className={`absolute left-1/2 top-full pt-3 ${
           open ? "pointer-events-auto" : "pointer-events-none"
         }`}
+        style={{ transform: `translateX(calc(-50% + ${shift}px))` }}
       >
         <div
+          ref={panelRef}
           className={`w-[min(92vw,720px)] rounded-[6px] border border-border bg-background shadow-[0_24px_60px_-30px_rgba(0,0,0,0.3)] origin-top transition-all duration-300 ${
             open
               ? "opacity-100 translate-y-0 scale-100"
