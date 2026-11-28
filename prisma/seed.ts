@@ -117,7 +117,7 @@ const team = [
         location: "Addis Ababa",
         tenure: "Co-Founder",
         signal: "Customer research · Pricing · Outreach",
-        socials: {},
+        socials: { linkedin: "bisrat-gulelat-220b0a3ab" },
         orderIndex: 3,
     },
     {

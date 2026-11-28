@@ -84,7 +84,7 @@ const defaultTeam: Member[] = [
     location: "Addis Ababa",
     tenure: "Co-Founder",
     signal: "Customer research · Pricing · Outreach",
-    social: {},
+    social: { linkedin: "bisrat-gulelat-220b0a3ab" },
   },
   {
     name: "Bisrat Beriso",
