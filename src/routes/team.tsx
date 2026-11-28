@@ -2,13 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import {
   Briefcase,
-  ClipboardCheck,
-  Code2,
-  Compass,
   Globe,
+  Linkedin,
   Shuffle,
-  TrendingUp,
-  type LucideIcon,
 } from "lucide-react";
 import { PageHero } from "../components/site/SectionHeader";
 import { CONTAINER } from "../components/site/layout";
@@ -17,7 +13,7 @@ import { Btn } from "../components/site/Btn";
 import { IsoIcon } from "../components/site/IsoIcon";
 import { Mosaic } from "../components/site/Mosaic";
 import { Reveal } from "../components/site/Reveal";
-import { SocialRow, type Social } from "../components/site/Socials";
+import type { Social } from "../components/site/Socials";
 import { ClosingCTA } from "../components/site/ClosingCTA";
 import { supabase } from "../lib/supabase";
 import { Skeleton } from "../components/ui/skeleton";
@@ -56,7 +52,7 @@ type Member = {
 const defaultTeam: Member[] = [
   {
     name: "Bethe Bayou",
-    role: "Co-Founder & Chief Executive Officer",
+    role: "Co-Founder",
     focus: "Priorities · Execution",
     discipline: "Leadership",
     bio: "Leads Goom's priorities and execution — coordinating work across the team, running founder meetings and decisions, following through on commitments, and representing Goom with clients and partners.",
@@ -64,11 +60,11 @@ const defaultTeam: Member[] = [
     location: "Addis Ababa",
     tenure: "Co-Founder",
     signal: "Strategy · Operations · Partnerships",
-    social: { twitter: "bethebayou", github: "bethe", linkedin: "bethebayou" },
+    social: { linkedin: "bethe-bayou" },
   },
   {
     name: "Abreham Nigus",
-    role: "Co-Founder & Chief Technology Officer",
+    role: "Co-Founder",
     focus: "Architecture · Delivery",
     discipline: "Engineering",
     bio: "Leads technical architecture and engineering standards — the technology stack, code review, security, reliability and testing — and owns technical delivery on every project Goom ships.",
@@ -76,11 +72,11 @@ const defaultTeam: Member[] = [
     location: "Addis Ababa",
     tenure: "Co-Founder",
     signal: "Tech stack · Code review · Reliability",
-    social: { twitter: "abrehamnigus", github: "abreham", linkedin: "abrehamnigus" },
+    social: { linkedin: "abreham-nigus" },
   },
   {
     name: "Bisrat Gulelat",
-    role: "Co-Founder & Chief Growth Officer",
+    role: "Co-Founder",
     focus: "Sales · Partnerships",
     discipline: "Growth",
     bio: "Leads growth — customer research, sales strategy, outreach, pricing and partnerships — setting measurable goals for each planning period and reporting results against them.",
@@ -88,11 +84,11 @@ const defaultTeam: Member[] = [
     location: "Addis Ababa",
     tenure: "Co-Founder",
     signal: "Customer research · Pricing · Outreach",
-    social: { twitter: "bisratg", github: "bisratg", linkedin: "bisratgulelat" },
+    social: {},
   },
   {
     name: "Bisrat Beriso",
-    role: "Co-Founder & Chief Product Officer",
+    role: "Co-Founder",
     focus: "Product · Quality",
     discipline: "Product",
     bio: "Leads product decisions within the agreed strategy — the roadmap, requirements, user flows and design — and owns quality, from acceptance criteria and testing to the sign-off before every release.",
@@ -100,7 +96,7 @@ const defaultTeam: Member[] = [
     location: "Addis Ababa",
     tenure: "Co-Founder",
     signal: "Roadmap · Requirements · Release sign-off",
-    social: { github: "bisratb", linkedin: "bisratberiso" },
+    social: { linkedin: "bisrat-beriso" },
   },
 ];
 
@@ -178,27 +174,9 @@ function Team() {
                 <Skeleton className="h-9 w-40 rounded-[3px]" />
                 <Skeleton className="h-9 w-24 rounded-[3px]" />
               </div>
-              <div className="grid border-l border-t border-border sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
                 {Array.from({ length: 4 }).map((_, i) => (
-                  <div key={i} className="border-b border-r border-border p-5 sm:p-6">
-                    <Skeleton className="h-11 w-11 rounded-[6px]" />
-                    <div className="mt-5 space-y-2">
-                      <Skeleton className="h-5 w-2/3 rounded-[3px]" />
-                      <Skeleton className="h-3 w-3/4 rounded-[2px]" />
-                    </div>
-                    <div className="mt-4 space-y-1.5">
-                      <Skeleton className="h-2.5 w-full rounded-[2px]" />
-                      <Skeleton className="h-2.5 w-full rounded-[2px]" />
-                      <Skeleton className="h-2.5 w-2/3 rounded-[2px]" />
-                    </div>
-                    <div className="mt-5 flex items-center justify-between border-t border-border pt-3">
-                      <Skeleton className="h-6 w-20 rounded-[3px]" />
-                      <div className="flex gap-1.5">
-                        <Skeleton className="h-8 w-8 rounded-[4px]" />
-                        <Skeleton className="h-8 w-8 rounded-[4px]" />
-                      </div>
-                    </div>
-                  </div>
+                  <Skeleton key={i} className="aspect-[4/3] w-full rounded-[8px]" />
                 ))}
               </div>
             </>
@@ -233,10 +211,10 @@ function Team() {
                 </div>
               </div>
 
-              <div className="grid border-l border-t border-border sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
                 {filtered.map((m, i) => (
-                  <Reveal key={m.id || m.name} delay={i * 70} className="h-full border-b border-r border-border">
-                    <TeamCard member={m} index={i} />
+                  <Reveal key={m.id || m.name} delay={i * 70} className="h-full">
+                    <TeamCard member={m} index={teamMembers.indexOf(m)} />
                   </Reveal>
                 ))}
               </div>
@@ -251,44 +229,43 @@ function Team() {
   );
 }
 
-/** The founders' areas from the agreement, each with its own icon. */
-const AREA_ICONS: Record<Exclude<Discipline, "All">, LucideIcon> = {
-  Leadership: Compass,
-  Engineering: Code2,
-  Growth: TrendingUp,
-  Product: ClipboardCheck,
-};
+/** Where each card's light falls: kept high so the name sits on deep blue. */
+const CARD_GLOW: [number, number][] = [
+  [0.88, 0.05],
+  [0.6, -0.08],
+  [1.0, 0.22],
+  [0.74, -0.02],
+];
 
+/** Minimal founder card: the blue mosaic with a name, a title and LinkedIn. */
 function TeamCard({ member, index }: { member: Member; index: number }) {
-  const idx = String(index + 1).padStart(2, "0");
-  const AreaIcon = AREA_ICONS[member.discipline];
+  const linkedin = member.social.linkedin?.replace(/^@/, "");
   return (
-    <article className="group flex h-full flex-col p-5 transition-colors duration-300 hover:bg-surface sm:p-6">
-      <div className="flex items-start justify-between gap-3">
-        {/* The founder's area: its icon on a small mosaic tile */}
-        <span className="relative grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-[6px]">
-          <Mosaic cols={4} rows={4} seed={index * 37 + 11} glow={[1.4, -0.4]} />
-          <AreaIcon className="relative h-5 w-5 text-white" strokeWidth={2} aria-hidden="true" />
-        </span>
-        <span className="label-caps text-[9.5px] text-muted-foreground">№{idx}</span>
-      </div>
+    <article className="group relative aspect-[4/3] overflow-hidden rounded-[8px] bg-[#1b2fd0] text-white transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(10,25,120,0.7)]">
+      <Mosaic
+        cols={16}
+        rows={12}
+        seed={index * 37 + 11}
+        glow={CARD_GLOW[index % CARD_GLOW.length]}
+        className="transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0a1050]/60 via-[#0a1050]/10 to-transparent" />
 
-      <h3 className="mt-5 text-display text-xl leading-tight">{member.name}</h3>
-      <p className="mt-1 text-[13px] leading-snug text-muted-foreground">{member.role}</p>
+      {linkedin && (
+        <a
+          href={`https://www.linkedin.com/in/${linkedin}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${member.name} on LinkedIn`}
+          className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-[4px] bg-white/15 ring-1 ring-white/30 backdrop-blur-sm transition-colors hover:bg-white hover:text-[#1b2fd0]"
+        >
+          <Linkedin className="h-4 w-4" />
+        </a>
+      )}
 
-      <div className="mt-3 flex items-center gap-2 label-caps text-[9.5px] text-foreground/70">
-        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--blue)]" />
-        <span className="truncate">Leads · {member.shipping}</span>
-      </div>
-      <p className="mt-3 text-[13px] leading-relaxed text-foreground/70">{member.bio}</p>
-
-      <div className="mt-auto pt-5">
-        <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
-          <span className="rounded-[3px] bg-surface px-2 py-1 label-caps text-[9.5px] text-foreground/80">
-            {member.discipline}
-          </span>
-          <SocialRow links={member.social} />
-        </div>
+      <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+        <h3 className="text-display text-[28px] leading-tight">{member.name}</h3>
+        <p className="mt-1 text-[13px] leading-snug text-white/80">{member.role}</p>
       </div>
     </article>
   );

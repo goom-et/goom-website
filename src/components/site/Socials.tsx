@@ -10,7 +10,7 @@ export type Social = {
 const map = [
   { key: "twitter" as const, icon: Twitter, prefix: "https://twitter.com/", label: "Twitter" },
   { key: "github" as const, icon: Github, prefix: "https://github.com/", label: "GitHub" },
-  { key: "linkedin" as const, icon: Linkedin, prefix: "https://linkedin.com/in/", label: "LinkedIn" },
+  { key: "linkedin" as const, icon: Linkedin, prefix: "https://www.linkedin.com/in/", label: "LinkedIn" },
   { key: "site" as const, icon: Globe, prefix: "", label: "Website" },
 ];
 

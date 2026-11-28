@@ -25,25 +25,36 @@ export const brandConfig = {
   legalName: "Goom Engineering Studio",
   tagline: "Software Engineering Studio",
   
-  // Logos (Paths should point to files in the public/ folder)
+  // The public address of the site, used for absolute links such as the
+  // share image. Change it to "https://goom.et" once that domain points here.
+  siteUrl: "https://goom-ten.vercel.app",
+
+  // Logos (Paths should point to files in the public/ folder).
+  // The pixel "goom" logo, Nov 2026. Dark versions are #0E0E10 on transparent;
+  // Brand.tsx turns them white in dark mode.
   logos: {
-    // The standalone icon mark (e.g. for navbars, favicons, avatars)
-    mark: "/logo/mark and iconAsset 3.svg",
-    
-    // The main wordmark (e.g. for standard branding)
-    wordmark: "/logo/mainAsset 2.svg",
-    
-    // The full logo (e.g. for the footer)
-    full: "/logo/fullAsset 1.svg",
+    // The standalone pixel "g" mark (tight spaces, phone menu bar)
+    mark: "/logo/goom-mark.svg",
+
+    // The "goom" wordmark (menu bar, footer)
+    wordmark: "/logo/goom-wordmark.svg",
+
+    // The new set has no separate "goom.et" logo, so the full logo is the wordmark
+    full: "/logo/goom-wordmark.svg",
+
+    // The mark in a rounded square: dark badge for light pages, white badge for dark
+    badge: "/logo/goom-badge.svg",
+    badgeWhite: "/logo/goom-badge-white.svg",
   },
-  
-  // Contact & Socials
+
+  // Link-preview image (1200 × 630) shown when the site is shared
+  ogImage: "/og-image.png",
+
+  // Contact. Phone only for now: goom.et isn't registered yet, so @goom.et
+  // email addresses would bounce. Add an `email` here once mail works, and add
+  // company social links only for accounts that really exist.
   contact: {
-    email: "hello@goom.et",
+    phone: "+251 99 430 3183",
+    phoneHref: "tel:+251994303183",
   },
-  socials: {
-    github: "https://github.com/goom",
-    twitter: "https://twitter.com/goom",
-    linkedin: "https://linkedin.com/company/goom",
-  }
 } as const;

@@ -15,6 +15,7 @@ import { Footer } from "../components/site/Footer";
 import { Mosaic } from "../components/site/Mosaic";
 import { Eyebrow } from "../components/site/Eyebrow";
 import { Btn } from "../components/site/Btn";
+import { brandConfig } from "../brand.config";
 
 /** The 404 and error screens: a card on the blue mosaic, like the closing CTA. */
 function MosaicNotice({ children }: { children: ReactNode }) {
@@ -102,13 +103,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         name: "twitter:description",
         content: "Goom builds elite software for global clients and ships proprietary SaaS",
       },
-      /* TODO: Replace with your own OG image URL */
-      { property: "og:image", content: "" },
-      { name: "twitter:image", content: "" },
+      { property: "og:image", content: `${brandConfig.siteUrl}${brandConfig.ogImage}` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:image", content: `${brandConfig.siteUrl}${brandConfig.ogImage}` },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32.png" },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
+      { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

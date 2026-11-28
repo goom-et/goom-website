@@ -4,7 +4,7 @@ import { Reveal } from "../components/site/Reveal";
 import { Eyebrow } from "../components/site/Eyebrow";
 import { Btn } from "../components/site/Btn";
 import { Mosaic } from "../components/site/Mosaic";
-import { LogoMark } from "../components/site/Brand";
+import { LogoBadge } from "../components/site/Brand";
 import { CONTAINER } from "../components/site/layout";
 import { posts } from "../lib/journal-data";
 
@@ -215,9 +215,7 @@ function ArticlePage() {
 
             <Reveal delay={220}>
               <div className="mt-8 flex items-center gap-3 border-t border-border pt-8">
-                <span className="grid h-9 w-9 place-items-center rounded-[4px] bg-foreground">
-                  <LogoMark className="h-4 w-auto invert dark:invert-0" />
-                </span>
+                <LogoBadge className="h-9 w-9" />
                 <div>
                   <div className="text-sm font-medium">Goom Engineering</div>
                   <div className="label-caps text-[10px] text-muted-foreground">Goom Studio</div>

@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
-import { SocialRow } from "./Socials";
+import { ArrowUpRight, Phone } from "lucide-react";
 import { FullLogo } from "./Brand";
+import { brandConfig } from "../../brand.config";
 import { goomVerify } from "@/lib/products";
 import { CONTAINER } from "./layout";
 
@@ -19,18 +19,13 @@ export function Footer() {
             <p className="mt-5 text-sm text-white/60 max-w-sm leading-relaxed">
               A small software engineering studio and product company in Addis Ababa. We take on the hard parts and stay until they run quietly.
             </p>
-            <div className="mt-6">
-              <SocialRow
-                tone="dark"
-                size="md"
-                links={{
-                  twitter: "goomet",
-                  github: "goom",
-                  linkedin: "company/goom",
-                  site: "mailto:hello@goom.et",
-                }}
-              />
-            </div>
+            <a
+              href={brandConfig.contact.phoneHref}
+              className="mt-6 inline-flex h-9 items-center gap-2 rounded-[4px] bg-white/10 px-3 text-sm text-white transition-colors hover:bg-[var(--blue)]"
+            >
+              <Phone className="h-4 w-4" />
+              {brandConfig.contact.phone}
+            </a>
           </div>
 
           <FooterCol

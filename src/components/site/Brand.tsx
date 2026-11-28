@@ -1,11 +1,12 @@
 import { brandConfig } from "../../brand.config";
 
 /**
- * Goom brand assets — now dynamically pulling paths from brand.config.ts.
+ * Goom brand assets — the pixel "goom" logo, paths from brand.config.ts.
  *
- * LogoMark     → the standalone 'g' icon mark (tight spaces, favicon-adjacent)
- * Wordmark     → the 'goom' wordmark only
- * FullLogo     → the 'goom.et' full logo with domain
+ * LogoMark     → the standalone pixel 'g' mark (tight spaces)
+ * Wordmark     → the 'goom' wordmark
+ * FullLogo     → same as the wordmark (the new set has no 'goom.et' version)
+ * LogoBadge    → the mark in a rounded square (small brand tiles)
  *
  * `tone="invert"` applies CSS invert for use on dark (foreground) backgrounds.
  */
@@ -85,4 +86,28 @@ export function StarMark({
   tone?: "default" | "invert";
 }) {
   return <LogoMark className={className} tone={tone} />;
+}
+
+/**
+ * The mark in a rounded square: the dark badge on light pages and the white
+ * badge in dark mode, swapped by the theme class.
+ */
+export function LogoBadge({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <span className={`relative inline-block shrink-0 ${className}`}>
+      <img
+        src={brandConfig.logos.badge}
+        alt={brandConfig.companyName}
+        className="absolute inset-0 h-full w-full dark:hidden"
+        draggable={false}
+      />
+      <img
+        src={brandConfig.logos.badgeWhite}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 hidden h-full w-full dark:block"
+        draggable={false}
+      />
+    </span>
+  );
 }

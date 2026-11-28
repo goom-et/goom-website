@@ -1,4 +1,4 @@
-import { Mail } from "lucide-react";
+import { Phone } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { Btn } from "./Btn";
 import { Mosaic } from "./Mosaic";
@@ -32,8 +32,8 @@ export function ClosingCTA() {
               <Btn to="/contact" lead>
                 Start a project
               </Btn>
-              <Btn href={`mailto:${brandConfig.contact.email}`} variant="outline" icon={<Mail className="h-3.5 w-3.5" />}>
-                <span className="normal-case tracking-normal">{brandConfig.contact.email}</span>
+              <Btn href={brandConfig.contact.phoneHref} variant="outline" icon={<Phone className="h-3.5 w-3.5" />}>
+                <span className="normal-case tracking-normal">{brandConfig.contact.phone}</span>
               </Btn>
             </div>
           </div>

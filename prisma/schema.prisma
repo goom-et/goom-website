@@ -34,7 +34,7 @@ model JournalPost {
 model TeamMember {
   id         String   @id @default(uuid())
   name       String
-  role       String   // E.g. "Co-Founder & Chief Executive Officer"
+  role       String   // E.g. "Co-Founder"
   discipline String   // Leadership, Engineering, Growth, Product
   focus      String   // E.g. "Product strategy · Backend"
   bio        String   @db.Text

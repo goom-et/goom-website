@@ -106,7 +106,7 @@ export function Nav() {
         <div className={`${CONTAINER} flex h-16 items-center gap-6`}>
           <Link to="/" className="flex shrink-0 items-center" onClick={() => setOpen(false)}>
             <LogoMark className="block h-7 w-auto sm:hidden" />
-            <Wordmark className="hidden h-[20px] w-auto sm:block" />
+            <Wordmark className="hidden h-6 w-auto sm:block" />
           </Link>
 
           {/* Desktop links */}

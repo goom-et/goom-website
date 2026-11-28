@@ -810,7 +810,7 @@ function AdminDashboard() {
                       <label className="text-mono text-[10px] uppercase text-muted-foreground">Role Title <span className="text-rose-500">*</span></label>
                       <input
                         required
-                        placeholder="e.g. Co-Founder & Chief Technology Officer"
+                        placeholder="e.g. Co-Founder"
                         value={newMember.role}
                         onChange={(e) => setNewMember({ ...newMember, role: e.target.value })}
                         className="mt-1.5 w-full rounded-[6px] hairline bg-surface/40 p-3.5 text-sm focus:outline-none"

@@ -20,7 +20,6 @@ import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as AboutIndexRouteImport } from './routes/about.index'
 import { Route as AboutManifestoRouteImport } from './routes/about.manifesto'
-import { Route as AboutPressRouteImport } from './routes/about.press'
 import { Route as AboutStoryRouteImport } from './routes/about.story'
 import { Route as AboutValuesRouteImport } from './routes/about.values'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
@@ -83,11 +82,6 @@ const AboutManifestoRoute = AboutManifestoRouteImport.update({
   path: '/manifesto',
   getParentRoute: () => AboutRoute,
 } as any)
-const AboutPressRoute = AboutPressRouteImport.update({
-  id: '/press',
-  path: '/press',
-  getParentRoute: () => AboutRoute,
-} as any)
 const AboutStoryRoute = AboutStoryRouteImport.update({
   id: '/story',
   path: '/story',
@@ -130,7 +124,6 @@ export interface FileRoutesByFullPath {
   '/services': typeof ServicesRoute
   '/team': typeof TeamRoute
   '/about/manifesto': typeof AboutManifestoRoute
-  '/about/press': typeof AboutPressRoute
   '/about/story': typeof AboutStoryRoute
   '/about/values': typeof AboutValuesRoute
   '/journal/$slug': typeof JournalSlugRoute
@@ -148,7 +141,6 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesRoute
   '/team': typeof TeamRoute
   '/about/manifesto': typeof AboutManifestoRoute
-  '/about/press': typeof AboutPressRoute
   '/about/story': typeof AboutStoryRoute
   '/about/values': typeof AboutValuesRoute
   '/journal/$slug': typeof JournalSlugRoute
@@ -169,7 +161,6 @@ export interface FileRoutesById {
   '/services': typeof ServicesRoute
   '/team': typeof TeamRoute
   '/about/manifesto': typeof AboutManifestoRoute
-  '/about/press': typeof AboutPressRoute
   '/about/story': typeof AboutStoryRoute
   '/about/values': typeof AboutValuesRoute
   '/journal/$slug': typeof JournalSlugRoute
@@ -191,7 +182,6 @@ export interface FileRouteTypes {
     | '/services'
     | '/team'
     | '/about/manifesto'
-    | '/about/press'
     | '/about/story'
     | '/about/values'
     | '/journal/$slug'
@@ -209,7 +199,6 @@ export interface FileRouteTypes {
     | '/services'
     | '/team'
     | '/about/manifesto'
-    | '/about/press'
     | '/about/story'
     | '/about/values'
     | '/journal/$slug'
@@ -229,7 +218,6 @@ export interface FileRouteTypes {
     | '/services'
     | '/team'
     | '/about/manifesto'
-    | '/about/press'
     | '/about/story'
     | '/about/values'
     | '/journal/$slug'
@@ -332,13 +320,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutManifestoRouteImport
       parentRoute: typeof AboutRoute
     }
-    '/about/press': {
-      id: '/about/press'
-      path: '/press'
-      fullPath: '/about/press'
-      preLoaderRoute: typeof AboutPressRouteImport
-      parentRoute: typeof AboutRoute
-    }
     '/about/story': {
       id: '/about/story'
       path: '/story'
@@ -386,7 +367,6 @@ declare module '@tanstack/react-router' {
 
 interface AboutRouteChildren {
   AboutManifestoRoute: typeof AboutManifestoRoute
-  AboutPressRoute: typeof AboutPressRoute
   AboutStoryRoute: typeof AboutStoryRoute
   AboutValuesRoute: typeof AboutValuesRoute
   AboutIndexRoute: typeof AboutIndexRoute
@@ -394,7 +374,6 @@ interface AboutRouteChildren {
 
 const AboutRouteChildren: AboutRouteChildren = {
   AboutManifestoRoute: AboutManifestoRoute,
-  AboutPressRoute: AboutPressRoute,
   AboutStoryRoute: AboutStoryRoute,
   AboutValuesRoute: AboutValuesRoute,
   AboutIndexRoute: AboutIndexRoute,

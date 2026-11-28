@@ -16,7 +16,7 @@ import { CenteredTitle, Eyebrow } from "../components/site/Eyebrow";
 import { Btn } from "../components/site/Btn";
 import { Mosaic } from "../components/site/Mosaic";
 import { IsoIcon } from "../components/site/IsoIcon";
-import { LogoMark } from "../components/site/Brand";
+import { LogoBadge } from "../components/site/Brand";
 import { GoomVerifyOverview } from "../components/products/GoomVerifyOverview";
 import { cn } from "@/lib/utils";
 import { CONTAINER } from "../components/site/layout";
@@ -65,9 +65,7 @@ function Hero() {
     <section className="pt-14 sm:pt-20">
       <div className={CONTAINER}>
         <div className="flex items-center gap-2 text-xs text-muted-foreground animate-rise">
-          <span className="grid h-5 w-5 place-items-center rounded-[3px] bg-foreground">
-            <LogoMark className="h-3 w-auto invert dark:invert-0" />
-          </span>
+          <LogoBadge className="h-5 w-5" />
           Senior engineering studio · Addis Ababa
         </div>
 

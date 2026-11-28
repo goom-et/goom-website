@@ -1,6 +1,7 @@
 import { createFileRoute, useSearch } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
-import { ArrowRight, Check, Clock, Globe, Mail, Loader2, UserCheck, Briefcase, ChevronDown, Building2 } from "lucide-react";
+import { AlertCircle, ArrowRight, Check, Clock, Globe, Phone, Loader2, UserCheck, Briefcase, ChevronDown, Building2 } from "lucide-react";
+import { brandConfig } from "../brand.config";
 import { PageHero } from "../components/site/SectionHeader";
 import { Reveal } from "../components/site/Reveal";
 import { Mosaic } from "../components/site/Mosaic";
@@ -51,6 +52,7 @@ function Contact() {
   const [selectedRole, setSelectedRole] = useState<string>(search.role || "Principal Systems Architect");
   const [openRoles, setOpenRoles] = useState<JobOpeningData[]>([]);
   const [sent, setSent] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
@@ -76,7 +78,9 @@ function Contact() {
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setSubmitting(true);
+    setFailed(false);
     const formData = new FormData(e.currentTarget);
+    let result: { success: boolean };
     const name = formData.get("name") as string;
     const email = formData.get("email") as string;
 
@@ -95,7 +99,7 @@ function Contact() {
         (resume ? `RESUME / CV: ${resume}\n` : "") +
         `\nCOVER NOTE & SHIPS:\n${coverNote}`;
 
-      await submitContactInquiry({
+      result = await submitContactInquiry({
         name,
         email,
         company: github || linkedin || portfolio || "Applicant",
@@ -105,7 +109,7 @@ function Contact() {
     } else {
       const company = formData.get("company") as string;
       const brief = formData.get("brief") as string;
-      await submitContactInquiry({
+      result = await submitContactInquiry({
         name,
         email,
         company: company || undefined,
@@ -115,7 +119,10 @@ function Contact() {
     }
 
     setSubmitting(false);
-    setSent(true);
+    // Only say "sent" when it was. On failure the form keeps what was typed
+    // and points to the phone number instead.
+    if (result.success) setSent(true);
+    else setFailed(true);
   }
 
   const isCandidateMode = choice === "candidate";
@@ -244,7 +251,7 @@ function Contact() {
 
                     <div className="grid gap-4 sm:grid-cols-2">
                       <Field label="Full Name" name="name" placeholder="Bisrat Beriso" required />
-                      <Field label="Email Address" name="email" type="email" placeholder="bisrat@goom.et" required />
+                      <Field label="Email Address" name="email" type="email" placeholder="name@example.com" required />
                     </div>
 
                     <div className="grid gap-4 sm:grid-cols-2">
@@ -296,6 +303,22 @@ function Contact() {
                   </div>
                 )}
 
+                {failed && (
+                  <div
+                    role="alert"
+                    className="flex items-start gap-3 rounded-[4px] border border-red-500/30 bg-red-500/5 p-4 text-sm leading-relaxed"
+                  >
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-500" />
+                    <span>
+                      Your message didn't go through. Please call or text us on{" "}
+                      <a href={brandConfig.contact.phoneHref} className="font-medium underline underline-offset-4">
+                        {brandConfig.contact.phone}
+                      </a>{" "}
+                      — what you typed is still here.
+                    </span>
+                  </div>
+                )}
+
                 <div className="flex flex-wrap items-center gap-4 pt-1">
                   <button
                     type="submit"
@@ -315,12 +338,12 @@ function Contact() {
                     )}
                   </button>
                   <span className="text-xs text-muted-foreground">
-                    Or email directly at{" "}
+                    Or call us on{" "}
                     <a
-                      href="mailto:hello@goom.et"
+                      href={brandConfig.contact.phoneHref}
                       className="underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
                     >
-                      hello@goom.et
+                      {brandConfig.contact.phone}
                     </a>
                   </span>
                 </div>
@@ -334,18 +357,14 @@ function Contact() {
               <div className="relative grid min-h-[260px] place-items-center overflow-hidden rounded-[6px] p-6">
                 <Mosaic cols={16} rows={12} seed={isCandidateMode ? 61 : 43} glow={[0.5, 0.5]} />
                 <a
-                  href={isCandidateMode ? "mailto:careers@goom.et" : "mailto:hello@goom.et"}
+                  href={brandConfig.contact.phoneHref}
                   className="float-card relative block w-full max-w-xs p-5 transition-transform duration-300 hover:-translate-y-0.5"
                 >
                   <span className="grid h-9 w-9 place-items-center rounded-[4px] bg-[#0b0d12] text-white">
-                    {isCandidateMode ? <Briefcase className="h-4 w-4" /> : <Mail className="h-4 w-4" />}
+                    <Phone className="h-4 w-4" />
                   </span>
-                  <span className="mt-5 block label-caps text-[10px] text-neutral-500">
-                    {isCandidateMode ? "Direct Careers Desk" : "Email"}
-                  </span>
-                  <span className="mt-1.5 block text-display text-2xl">
-                    {isCandidateMode ? "careers@goom.et" : "hello@goom.et"}
-                  </span>
+                  <span className="mt-5 block label-caps text-[10px] text-neutral-500">Call or text</span>
+                  <span className="mt-1.5 block text-display text-2xl">{brandConfig.contact.phone}</span>
                 </a>
               </div>
             </Reveal>
